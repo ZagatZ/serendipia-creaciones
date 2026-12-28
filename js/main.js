@@ -1,107 +1,57 @@
-/**
- * Serendipia Creaciones - Scripts Interactivos
- * Navegación, Filtros de Portafolio y Cotizador WhatsApp
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Efecto Scroll en la Barra de Navegación
-  const header = document.getElementById('mainHeader');
-  const handleScroll = () => {
-    if (window.scrollY > 30) {
-      header?.classList.add('scrolled');
-    } else {
-      header?.classList.remove('scrolled');
-    }
-  };
-  window.addEventListener('scroll', handleScroll);
-  handleScroll();
-
-  // 2. Menú de Navegación Móvil
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-  const links = document.querySelectorAll('.nav-link, .mobile-nav-actions a');
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !isExpanded);
-      menuToggle.classList.toggle('active');
-      navLinks.classList.toggle('open');
-    });
-
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        if (navLinks.classList.contains('open')) {
-          navLinks.classList.remove('open');
-          menuToggle.classList.remove('active');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
+const toggle = document.querySelector("#toggle");
+const menu = document.querySelector("#menu");
+function showMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+}
+document.addEventListener("click", (event) =>
+  showMenu(toggle.contains(event.target) && !menu.classList.contains("open")),
+);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("open")) {
+    showMenu(false);
+    toggle.focus();
   }
-
-  // 3. Pestañas de Servicios (Confección | Bordado, Matrices y DTF)
-  const serviceTabBtns = document.querySelectorAll('.service-tab-btn');
-  const serviceTabPanels = document.querySelectorAll('.service-tab-panel');
-
-  serviceTabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-service-tab');
-
-      serviceTabBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-
-      serviceTabPanels.forEach(panel => {
-        if (panel.id === `panel-${targetTab}`) {
-          panel.hidden = false;
-          panel.classList.add('active');
-        } else {
-          panel.hidden = true;
-          panel.classList.remove('active');
-        }
-      });
-    });
-  });
-
-  // 4. Filtrado Interactivo del Portafolio
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-filter');
-
-      portfolioItems.forEach(item => {
-        const itemCategory = item.getAttribute('data-category') || '';
-        if (filterValue === 'all' || itemCategory.split(' ').includes(filterValue)) {
-          item.style.display = 'block';
-          item.style.animation = 'fadeIn 0.4s ease forwards';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    });
-  });
-
-  // 4. Comportamiento Interactivo del Acordeón FAQ
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    item.addEventListener('toggle', () => {
-      if (item.open) {
-        faqItems.forEach(otherItem => {
-          if (otherItem !== item && otherItem.open) {
-            otherItem.open = false;
-          }
-        });
-      }
-    });
+});
+const slides = [
+  [
+    "hero",
+    "Polerones generacionales",
+    "Polerón azul con bordado de generación",
+  ],
+  ["item1", "Buzos escolares", "Chaqueta azul con escudo bordado"],
+  ["item2", "Ropa de trabajo", "Chaqueta de trabajo con logo en el bolsillo"],
+];
+let current = 0;
+const photo = document.querySelector("figure img");
+const caption = document.querySelector("figcaption span");
+document.querySelectorAll("figcaption button").forEach((button, index) => {
+  button.addEventListener("click", () => {
+    current = (current + (index ? 1 : -1) + slides.length) % slides.length;
+    const [src, name, alt] = slides[current];
+    photo.src = "assets/images/" + src + ".webp";
+    photo.alt = alt;
+    caption.replaceChildren(
+      Object.assign(document.createElement("small"), {
+        textContent: "0" + (current + 1) + " / 03",
+      }),
+      name,
+    );
   });
 });
-
+const filters = document.querySelectorAll(".filters button");
+for (const button of filters) {
+  button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+    for (const filter of filters)
+      filter.setAttribute("aria-pressed", String(filter === button));
+    for (const card of document.querySelectorAll("[data-category]")) {
+      card.hidden = Boolean(category && card.dataset.category !== category);
+    }
+  });
+}
+const posts = document.querySelector("#posts");
+posts.addEventListener("toggle", () => {
+  const template = posts.querySelector("template");
+  if (posts.open && template) template.replaceWith(template.content);
+});
