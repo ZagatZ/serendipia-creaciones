@@ -676,9 +676,26 @@ nav a:hover {
   }
 }
 
-.hero figure img {
-  object-position: center 26%;
+/* Fondo de estudio para las prendas recortadas, sin alterar los bordados. */
+.hero figure,
+.gallery-open,
+#product-viewer {
+  --studio: radial-gradient(
+    ellipse at 48% 35%,
+    #fff 0%,
+    #eeeae5 69%,
+    #ddd8d0 100%
+  );
 }
+.hero figure {
+  background: var(--studio);
+}
+.hero figure img:not([src$="chaqueta-seguridad.webp"]) {
+  object-fit: contain;
+  padding: 5% 4% 12%;
+  filter: drop-shadow(0 13px 10px #211b1626);
+}
+
 .gallery-open {
   position: relative;
   width: 100%;
@@ -688,12 +705,25 @@ nav a:hover {
 .gallery-open img {
   transition: transform 0.3s;
 }
-.gallery-open[data-gallery="generacionales"] img {
-  object-position: center 35%;
+
+.gallery-open:is(
+  [data-gallery="generacionales"],
+  [data-gallery="deportes"],
+  [data-gallery="jockeys"]
+) {
+  background: var(--studio);
 }
-.gallery-open[data-gallery="deportes"] img {
-  object-position: center 34%;
+.gallery-open:is(
+    [data-gallery="generacionales"],
+    [data-gallery="deportes"],
+    [data-gallery="jockeys"]
+  )
+  img {
+  object-fit: contain;
+  padding: 5% 6%;
+  filter: drop-shadow(0 8px 6px #211b1626);
 }
+
 .gallery-open span {
   position: absolute;
   bottom: 12px;
@@ -733,7 +763,7 @@ body:has(#product-viewer[open]) {
 #product-viewer img {
   object-fit: contain;
   height: min(66dvh, 780px);
-  background: #ebeae6;
+  background: var(--studio);
 }
 .viewer-bar {
   display: flex;

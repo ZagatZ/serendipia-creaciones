@@ -132,7 +132,12 @@ if ("IntersectionObserver" in window) {
 // Cada galería parte de la foto de portada de la tarjeta.
 const productPhotos = {
   generacionales: [
+    [
+      "modelo-celeste",
+      "Modelo generado con IA · Polerón celeste con mangas crema",
+    ],
     ["americano-azul", "Americano azul con mangas blancas"],
+    ["modelo-americano", "Modelo generado con IA · Americano azul y blanco"],
     ["americano-negro", "Americano negro con botones a presión"],
     ["poleron-americano", "Detalle del bordado Class of 2025"],
   ],
