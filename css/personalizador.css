@@ -5,16 +5,16 @@
    ========================================================================== */
 
 :root {
-  --brand-magenta: #658aff;
-  --brand-magenta-glow: rgba(101, 138, 255, 0.45);
-  --brand-cyan: #85baff;
-  --brand-cyan-glow: rgba(133, 186, 255, 0.45);
+  --brand-magenta: #e33391;
+  --brand-magenta-glow: rgba(227, 51, 145, 0.45);
+  --brand-cyan: #00b0d0;
+  --brand-cyan-glow: rgba(0, 176, 208, 0.45);
   --bg-dark: #090d16;
   --bg-card: #111827;
   --bg-card-hover: #1f2937;
   --bg-input: #1e293b;
   --border-subtle: #334155;
-  --border-active: #658aff;
+  --border-active: #e33391;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #99a7bd;
@@ -107,7 +107,7 @@ body {
   background: var(--bg-input);
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(101, 138, 255, 0.3);
+  border: 1px solid rgba(227, 51, 145, 0.3);
 }
 
 .current-model-tag {
@@ -123,7 +123,7 @@ body {
 }
 
 .btn-change-model {
-  background: linear-gradient(135deg, var(--brand-magenta), #244eda);
+  background: linear-gradient(135deg, var(--brand-magenta), #c02675);
   color: #ffffff;
   border: none;
   padding: 6px 14px;
@@ -460,7 +460,7 @@ body {
 .font-option-btn.active {
   border-color: var(--brand-magenta);
   color: #ffffff;
-  background: rgba(101, 138, 255, 0.15);
+  background: rgba(227, 51, 145, 0.15);
 }
 
 /* Controles de Vista de Texto */
@@ -485,7 +485,7 @@ body {
 .view-target-btn.active {
   border-color: var(--brand-cyan);
   color: #ffffff;
-  background: rgba(133, 186, 255, 0.2);
+  background: rgba(0, 176, 208, 0.2);
   box-shadow: 0 0 10px var(--brand-cyan-glow);
 }
 
@@ -494,10 +494,10 @@ body {
   font-size: 0.75rem;
   font-weight: 800;
   color: var(--brand-cyan);
-  background: rgba(133, 186, 255, 0.15);
+  background: rgba(0, 176, 208, 0.15);
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(133, 186, 255, 0.3);
+  border: 1px solid rgba(0, 176, 208, 0.3);
 }
 
 .size-control-row {
@@ -577,7 +577,7 @@ body {
 .pos-btn.active {
   border-color: var(--brand-cyan);
   color: #ffffff;
-  background: rgba(133, 186, 255, 0.15);
+  background: rgba(0, 176, 208, 0.15);
 }
 
 /* Teclado direccional D-Pad */
@@ -664,7 +664,7 @@ body {
 
 .upload-dropzone:hover {
   border-color: var(--brand-cyan);
-  background: rgba(133, 186, 255, 0.05);
+  background: rgba(0, 176, 208, 0.05);
 }
 
 .upload-icon {
@@ -745,7 +745,7 @@ body {
 
 .layer-item-card.active {
   border-color: var(--brand-cyan);
-  background: rgba(133, 186, 255, 0.14);
+  background: rgba(0, 176, 208, 0.14);
   box-shadow: 0 0 10px var(--brand-cyan-glow);
 }
 
@@ -780,7 +780,7 @@ body {
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(133, 186, 255, 0.2);
+  background: rgba(0, 176, 208, 0.2);
   color: var(--brand-cyan);
   text-transform: uppercase;
   flex-shrink: 0;
@@ -788,7 +788,7 @@ body {
 
 .layer-card-badge.espalda {
   color: #f05cae;
-  background: rgba(101, 138, 255, 0.2);
+  background: rgba(227, 51, 145, 0.2);
 }
 
 .layer-btn-delete {
@@ -914,10 +914,10 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(133, 186, 255, 0.1);
+  background: rgba(0, 176, 208, 0.1);
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(133, 186, 255, 0.25);
+  border: 1px solid rgba(0, 176, 208, 0.25);
 }
 
 /* Contenedor del lienzo de polerón */
@@ -974,7 +974,7 @@ body {
 }
 
 .view-card:hover {
-  border-color: rgba(133, 186, 255, 0.4);
+  border-color: rgba(0, 176, 208, 0.4);
 }
 
 .view-card-badge {
@@ -1235,9 +1235,9 @@ body {
 }
 
 .cat-tab-btn.cat-zipper.active {
-  border-bottom-color: #658aff;
+  border-bottom-color: #e33391;
   color: #f472b6;
-  background: rgba(101, 138, 255, 0.1);
+  background: rgba(227, 51, 145, 0.1);
 }
 
 /* Grilla de Submodelos / Cortes */
@@ -1267,7 +1267,7 @@ body {
 .submodel-card:hover {
   border-color: var(--brand-magenta);
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(101, 138, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(227, 51, 145, 0.25);
 }
 
 .submodel-card.current-selected {
@@ -1348,7 +1348,7 @@ body {
 .family-card:hover {
   border-color: var(--brand-cyan);
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(133, 186, 255, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 176, 208, 0.25);
 }
 
 .family-card-badge {
@@ -1357,7 +1357,7 @@ body {
   right: 10px;
   background: rgba(15, 23, 42, 0.88);
   color: var(--brand-cyan);
-  border: 1px solid rgba(133, 186, 255, 0.35);
+  border: 1px solid rgba(0, 176, 208, 0.35);
   font-size: 0.68rem;
   font-weight: 800;
   padding: 3px 9px;
@@ -1814,7 +1814,7 @@ body {
 }
 
 .btn-add-student {
-  background: linear-gradient(135deg, var(--brand-magenta), #244eda);
+  background: linear-gradient(135deg, var(--brand-magenta), #c02675);
   color: #ffffff;
   border: none;
   padding: 9px 16px;
@@ -1966,7 +1966,7 @@ body {
 .roster-student-nick {
   font-weight: 800;
   color: #f472b6;
-  background: rgba(101, 138, 255, 0.12);
+  background: rgba(227, 51, 145, 0.12);
   padding: 2px 8px;
   border-radius: 4px;
   display: inline-block;
@@ -1978,9 +1978,9 @@ body {
   font-weight: 900;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(133, 186, 255, 0.15);
+  background: rgba(0, 176, 208, 0.15);
   color: var(--brand-cyan);
-  border: 1px solid rgba(133, 186, 255, 0.3);
+  border: 1px solid rgba(0, 176, 208, 0.3);
   display: inline-block;
   text-align: center;
   min-width: 32px;
@@ -2125,5 +2125,3 @@ body {
     justify-content: center;
   }
 }
-
-.header-logo {filter:brightness(1.75)}

@@ -14,7 +14,19 @@
   box-sizing: border-box;
 }
 html {
-  --blue: #244eda;
+  --cyan: #00b0d0;
+  --magenta: #e33391;
+  --yellow: #ffdc14;
+  --ink: #17181b;
+  --cyan-text: #006e83;
+  --magenta-text: #b51468;
+  --inks: linear-gradient(
+    90deg,
+    var(--cyan) 25%,
+    var(--magenta) 25% 50%,
+    var(--yellow) 50% 75%,
+    var(--ink) 75%
+  );
   --line: #deded9;
   scroll-padding-top: 95px;
 }
@@ -51,7 +63,7 @@ button {
 header {
   position: sticky;
   top: 0;
-  background: #faf9f5f7;
+  background: var(--ink);
   z-index: 5;
   border-bottom: 1px solid var(--line);
 }
@@ -76,24 +88,13 @@ figcaption button,
 .bar {
   height: 86px;
 }
-.brand {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  line-height: 1;
-  gap: 9px;
-}
+
 small,
 .tag {
   text-transform: uppercase;
   font-weight: 800;
 }
-.brand small {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin: 6px 0 0 2px;
-}
+
 nav {
   gap: clamp(20px, 3vw, 54px);
 }
@@ -109,7 +110,7 @@ nav a:hover,
 .more:hover,
 footer a:hover,
 summary:hover {
-  color: var(--blue);
+  color: var(--cyan-text);
 }
 .btn,
 .more,
@@ -117,7 +118,7 @@ summary:hover {
   gap: 10px;
 }
 .btn {
-  background: var(--blue);
+  background: var(--cyan-text);
   color: white;
   border-radius: 40px;
   padding: 17px 26px;
@@ -129,7 +130,7 @@ summary:hover {
   padding: 13px 23px;
 }
 .btn:hover {
-  background: #1536ad;
+  background: var(--magenta-text);
   transform: translateY(-2px);
 }
 #toggle {
@@ -142,7 +143,7 @@ summary:hover {
   padding: clamp(32px, 3vw, 52px) 0 clamp(50px, 5vw, 85px);
 }
 .tag {
-  color: var(--blue);
+  color: var(--cyan-text);
   font-size: 12px;
   letter-spacing: 1.8px;
   gap: 7px;
@@ -166,11 +167,15 @@ em {
   font:
     italic 400 1.24em/0.94 Instrument,
     serif;
-  color: var(--blue);
+  color: var(--cyan-text);
   letter-spacing: -0.035em;
   position: relative;
 }
+h1 em {
+  color: #cf1977;
+}
 em svg {
+  color: var(--cyan);
   position: absolute;
   width: 102%;
   left: 0;
@@ -196,7 +201,7 @@ figure {
   aspect-ratio: 1.07;
 }
 .brand img {
-  width: 46px;
+  width: 130px;
   height: auto;
 }
 img {
@@ -256,7 +261,7 @@ h2 {
   border: 1px solid #ccc;
 }
 .filters button:hover {
-  border-color: var(--blue);
+  border-color: var(--cyan-text);
 }
 .filters [aria-pressed="true"] {
   background: #18191d;
@@ -293,7 +298,7 @@ article p {
 }
 article a {
   margin-top: auto;
-  color: var(--blue);
+  color: var(--cyan-text);
   width: fit-content;
 }
 .more:hover svg {
@@ -332,7 +337,7 @@ summary::-webkit-details-marker {
 }
 summary:after {
   content: "+";
-  color: var(--blue);
+  color: var(--cyan-text);
   font-size: 24px;
   line-height: 1;
 }
@@ -346,7 +351,7 @@ details p {
   padding-bottom: 20px;
 }
 #contacto {
-  background: var(--blue);
+  background: var(--ink);
   color: white;
   padding: 70px 0;
 }
@@ -444,16 +449,9 @@ footer {
   .bar {
     height: 70px;
   }
-  .brand {
-    font-size: 20px;
-    gap: 5px;
-  }
-  .brand small {
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
+
   .brand img {
-    width: 35px;
+    width: 105px;
   }
   .bar .btn {
     padding: 10px 13px;
@@ -519,4 +517,57 @@ footer {
 }
 #posts .grid div {
   min-width: 0;
+}
+
+header,
+footer.row {
+  color: white;
+  background: var(--ink);
+  border: none;
+}
+header::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--inks);
+}
+header .dark {
+  background: white;
+  color: var(--ink);
+}
+header .dark:hover,
+#contacto .btn {
+  background: var(--yellow);
+  color: var(--ink);
+}
+#contacto .btn:hover {
+  background: var(--cyan);
+}
+footer.row {
+  width: 100%;
+  padding-inline: max(5.5%, (100% - 1330px)/2);
+}
+footer a:hover,
+nav a:hover {
+  color: var(--yellow);
+}
+.tag::after {
+  content: "";
+  width: 48px;
+  height: 10px;
+  background: var(--inks);
+}
+.btn:not(.dark) {
+  background: var(--magenta-text);
+}
+.btn:not(.dark):hover {
+  background: var(--ink);
+}
+@media (max-width: 1000px) {
+  nav {
+    color: var(--ink);
+  }
+  nav a:hover {
+    color: var(--magenta-text);
+  }
 }
