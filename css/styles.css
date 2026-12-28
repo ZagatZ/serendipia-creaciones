@@ -304,10 +304,6 @@ article a {
 .more:hover svg {
   transform: translateX(4px);
 }
-.image-note {
-  margin-top: 36px;
-  font-size: 14px;
-}
 
 details a {
   text-decoration: underline;
@@ -679,6 +675,102 @@ nav a:hover {
     color: var(--magenta-text);
   }
 }
-.cap-detail {
-  object-position: center 14%;
+
+.hero figure img {
+  object-position: center 26%;
+}
+.gallery-open {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.gallery-open img {
+  transition: transform 0.3s;
+}
+.gallery-open[data-gallery="generacionales"] img {
+  object-position: center 35%;
+}
+.gallery-open[data-gallery="deportes"] img {
+  object-position: center 34%;
+}
+.gallery-open span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #17181be0;
+  color: white;
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gallery-open:hover span {
+  background: var(--magenta-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-open:hover img {
+    transform: scale(1.035);
+  }
+}
+body:has(#product-viewer[open]) {
+  overflow: hidden;
+}
+#product-viewer {
+  width: min(94vw, 860px);
+  max-width: none;
+  max-height: 95dvh;
+  padding: 0;
+  margin: auto;
+  background: #faf9f5;
+  border: 0;
+  border-radius: 20px;
+  color: var(--ink);
+}
+#product-viewer::backdrop {
+  background: #111217dd;
+}
+#product-viewer img {
+  object-fit: contain;
+  height: min(66dvh, 780px);
+  background: #ebeae6;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+}
+.viewer-bar h3 {
+  font-size: clamp(17px, 3vw, 23px);
+  margin: 0;
+  line-height: 1.2;
+}
+.viewer-bar p {
+  font-size: 14px;
+  text-align: center;
+}
+.viewer-bar button {
+  background: var(--ink);
+  color: white;
+  border-radius: 50%;
+  font-size: 23px;
+  flex: 0 0 44px;
+  height: 44px;
+}
+.viewer-bar button:hover {
+  background: var(--magenta-text);
+}
+@media (max-width: 500px) {
+  .viewer-bar {
+    padding: 10px;
+    gap: 7px;
+  }
+  .viewer-bar p {
+    font-size: 12px;
+  }
+  #product-viewer img {
+    height: 60dvh;
+  }
 }

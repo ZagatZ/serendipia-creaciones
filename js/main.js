@@ -15,12 +15,20 @@ document.addEventListener("keydown", (event) => {
 });
 const slides = [
   [
-    "hero",
+    "americano-azul",
     "Polerones generacionales",
-    "Polerón azul con bordado de generación",
+    "Polerón americano azul con mangas blancas y bordado CM",
   ],
-  ["item1", "Buzos escolares", "Chaqueta azul con escudo bordado"],
-  ["item2", "Ropa de trabajo", "Chaqueta de trabajo con logo en el bolsillo"],
+  [
+    "deportivo",
+    "Buzos escolares y deportivos",
+    "Polerón deportivo negro y amarillo del club Barrio Norte",
+  ],
+  [
+    "chaqueta-seguridad",
+    "Ropa de trabajo",
+    "Insignia de seguridad bordada en chaqueta acolchada",
+  ],
 ];
 let current = 0;
 const photo = document.querySelector("figure img");
@@ -120,3 +128,70 @@ if ("IntersectionObserver" in window) {
   });
   instagramFrames.forEach((frame) => observer.observe(frame));
 }
+
+// Cada galería parte de la foto de portada de la tarjeta.
+const productPhotos = {
+  generacionales: [
+    ["americano-azul", "Americano azul con mangas blancas"],
+    ["americano-negro", "Americano negro con botones a presión"],
+    ["poleron-americano", "Detalle del bordado Class of 2025"],
+  ],
+  deportes: [
+    ["escudo-deportivo", "Detalle del escudo de Barrio Norte"],
+    ["espalda-deportiva", "Espalda del polerón deportivo"],
+  ],
+  trabajo: [
+    ["bomberos-chillan", "Bordado en la espalda para Bomberos de Chillán"],
+  ],
+  bordados: [
+    ["parche-bordado", "Parche bordado sobre tela oscura"],
+    ["parches", "Parches e insignias textiles"],
+  ],
+  jockeys: [
+    ["jockeys-grises", "Jockeys grises con visera plana"],
+    ["jockey-bordado", "Jockey rojo con insignia bordada"],
+    ["bordado-jockey", "Bordado de insignia en máquina"],
+  ],
+};
+const viewer = document.querySelector("#product-viewer");
+const viewerImage = viewer.querySelector("img");
+const [closeViewer, previousPhoto, nextPhoto] =
+  viewer.querySelectorAll("button");
+let gallery = [];
+let photoIndex = 0;
+function changePhoto(step) {
+  photoIndex = (photoIndex + step + gallery.length) % gallery.length;
+  const [url, description] = gallery[photoIndex];
+  viewerImage.src = url;
+  viewerImage.alt = description;
+  viewer.querySelector("p").textContent =
+    photoIndex + 1 + " / " + gallery.length + " · " + description;
+}
+for (const button of document.querySelectorAll(".gallery-open")) {
+  button.addEventListener("click", () => {
+    const cover = button.querySelector("img");
+    gallery = [
+      [cover.src, cover.alt],
+      ...productPhotos[button.dataset.gallery].map(([file, alt]) => [
+        "assets/images/" + file + ".webp",
+        alt,
+      ]),
+    ];
+    viewer.querySelector("h3").textContent = button
+      .closest("article")
+      .querySelector("h3").textContent;
+    photoIndex = 0;
+    changePhoto(0);
+    viewer.showModal();
+  });
+}
+previousPhoto.addEventListener("click", () => changePhoto(-1));
+nextPhoto.addEventListener("click", () => changePhoto(1));
+closeViewer.addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", (event) => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") changePhoto(-1);
+  if (event.key === "ArrowRight") changePhoto(1);
+});

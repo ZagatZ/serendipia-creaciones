@@ -456,10 +456,10 @@
             ></a>
           </div>
         </div>
-        <figure aria-label="Diseños de referencia">
+        <figure aria-label="Prendas del taller">
           <img
-            src="assets/images/hero.webp"
-            alt="Polerón azul con bordado de generación"
+            src="assets/images/americano-azul.webp"
+            alt="Polerón americano azul con mangas blancas y bordado CM"
             fetchpriority="high"
           />
           <figcaption>
@@ -510,11 +510,18 @@
         </div>
         <div class="grid">
           <article data-category="ropa">
-            <img
-              src="assets/images/poleron-americano.webp"
-              alt="Detalle del polerón americano con broches y bordado Class of 2025"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="gallery-open"
+              data-gallery="generacionales"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/images/poleron-celeste.webp"
+                alt="Polerón celeste con cierre, mangas crema y bordado en el pecho"
+                loading="lazy"
+              /><span>Ver fotos ↗</span>
+            </button>
             <h3>Polerones generacionales</h3>
             <p>
               Elige entre cinco modelos de franela de algodón. Combina los
@@ -540,20 +547,27 @@
             ></a>
           </article>
           <article data-category="ropa">
-            <div class="reference">
-              <img src="assets/images/item1.webp" alt="" loading="lazy" /><small
-                >Referencia IA</small
-              >
-            </div>
-            <h3>Buzos escolares</h3>
+            <button
+              type="button"
+              class="gallery-open"
+              data-gallery="deportes"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/images/deportivo.webp"
+                alt="Polerón deportivo negro y amarillo del club Barrio Norte"
+                loading="lazy"
+              /><span>Ver fotos ↗</span>
+            </button>
+            <h3>Buzos escolares y deportivos</h3>
             <p>
-              Franela antipilling, puños elásticos y la insignia del colegio
-              bordada o estampada.
+              Franela antipilling, puños elásticos e insignias personalizadas
+              para tu colegio o club.
             </p>
             <a
               class="more"
-              href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20buzos%20escolares."
-              aria-label="Cotizar Buzos escolares"
+              href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20buzos%20escolares%20o%20deportivos."
+              aria-label="Cotizar Buzos escolares y deportivos"
               >Cotizar
               <svg
                 aria-hidden="true"
@@ -570,11 +584,18 @@
             ></a>
           </article>
           <article data-category="ropa">
-            <div class="reference">
-              <img src="assets/images/item2.webp" alt="" loading="lazy" /><small
-                >Referencia IA</small
-              >
-            </div>
+            <button
+              type="button"
+              class="gallery-open"
+              data-gallery="trabajo"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/images/chaqueta-seguridad.webp"
+                alt="Insignia de seguridad bordada en chaqueta acolchada"
+                loading="lazy"
+              /><span>Ver fotos ↗</span>
+            </button>
             <h3>Ropa de trabajo</h3>
             <p>
               Chaquetas cortaviento, pantalones cargo y uniformes con costuras
@@ -600,11 +621,18 @@
             ></a>
           </article>
           <article data-category="detalle" id="personalizacion">
-            <img
-              src="assets/images/parche-bordado.webp"
-              alt="Detalle del parche bordado con hilos amarillos sobre tela oscura"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="gallery-open"
+              data-gallery="bordados"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/images/bordadora.webp"
+                alt="Bordadora trabajando en el escudo del Club Deportivo Nat-Run"
+                loading="lazy"
+              /><span>Ver fotos ↗</span>
+            </button>
             <h3>Bordados y matrices</h3>
             <p>
               Bordamos tu logo en prendas propias o del taller. También
@@ -660,12 +688,18 @@
             ></a>
           </article>
           <article data-category="detalle">
-            <img
-              class="cap-detail"
-              src="assets/images/jockey-bordado.webp"
-              alt="Jockey rojo con insignia bordada en el frente"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="gallery-open"
+              data-gallery="jockeys"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/images/jockeys-clinica.webp"
+                alt="Jockeys negros con logotipo bordado de Clínica Genus"
+                loading="lazy"
+              /><span>Ver fotos ↗</span>
+            </button>
             <h3>Jockeys personalizados</h3>
             <p>
               Dale relieve a tu logo con bordado 3D o elige DTF para diseños con
@@ -692,10 +726,6 @@
           </article>
         </div>
 
-        <p class="image-note">
-          Las imágenes de portada y las marcadas como referencia se generaron
-          con IA.
-        </p>
         <div id="instagram">
           <details id="posts" open>
             <summary>Trabajos del taller en Instagram</summary>
@@ -930,6 +960,18 @@ Hola Serendipia, quisiera cotizar </textarea
           alt="Serendipia Creaciones" /></a
       ><a href="#inicio">Volver arriba ↑</a>
     </footer>
+    <dialog id="product-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <h3 id="viewer-title"></h3>
+        <button type="button" aria-label="Cerrar galería" autofocus>×</button>
+      </div>
+      <img alt="" />
+      <div class="viewer-bar">
+        <button type="button" aria-label="Foto anterior">←</button>
+        <p aria-live="polite"></p>
+        <button type="button" aria-label="Foto siguiente">→</button>
+      </div>
+    </dialog>
     <script src="js/main.js"></script>
   </body>
 </html>
