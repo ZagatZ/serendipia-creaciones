@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personalizador de Polerones Generacionales 2D Online | Diseña tu Polerón de 4° Medio y Curso | Serendipia Creaciones</title>
-  
+
   <meta name="description" content="Diseña tu polerón generacional en vivo con nuestro personalizador 2D online gratuito. Elige entre Polerón Americano, Canguro, Zipper, Neck o Polo, combina 18 colores de tela franela reactiva, agrega bordados de generación, apodos e insignias y cotiza por WhatsApp con envíos a todo Chile desde Chillán.">
   <meta name="keywords" content="personalizador polerones generacionales, diseñar poleron 4 medio online, creador de polerones de curso, simulador polerones generacionales chile, mockup poleron americano, polerones cuarto medio chillan, polerones 8 basico personalizados, confeccion polerones generacionales chile, serendipia creaciones">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -115,7 +115,7 @@
        ========================================================================= -->
   <header class="customizer-header">
     <div class="header-container">
-      
+
       <!-- Marca y Enlace al Inicio -->
       <a href="index.html" class="header-brand" title="Volver a Serendipia Creaciones">
         <img src="assets/images/logo-serendipia.png" alt="Serendipia Creaciones Logo" class="header-logo">
@@ -130,16 +130,16 @@
         <span class="current-model-tag">Modelo:</span>
         <span class="current-model-name" id="currentModelName">Canguro / Regular</span>
         <button type="button" class="btn-change-model" id="btnChangeModel" aria-label="Cambiar modelo de polerón">
-          <span>🔄</span>
-          <span>Cambiar Modelo</span>
+
+          <span>Cambiar modelo</span>
         </button>
       </div>
 
       <!-- Acciones de Cabecera -->
       <div class="header-actions">
-        <a href="index.html" class="btn-back-home">
+        <a href="index.html" class="btn-back-home" aria-label="Volver al inicio">
           <span>←</span>
-          <span>Volver a la Tienda</span>
+          <span>Volver al inicio</span>
         </a>
       </div>
 
@@ -150,36 +150,36 @@
        ESPACIO DE TRABAJO (PANEL DE HERRAMIENTAS + LIENZO DE POLERÓN)
        ========================================================================= -->
   <main class="customizer-workspace">
-    
+
     <!-- -----------------------------------------------------------------------
          PANEL LATERAL: HERRAMIENTAS DE EDICIÓN
          ----------------------------------------------------------------------- -->
     <aside class="tools-panel" aria-label="Herramientas de Personalización">
-      
+
       <!-- Pestañas de Navegación de Herramientas -->
       <div class="tool-tabs" role="tablist">
         <button type="button" class="tool-tab-btn active" data-tab="tab-colores" role="tab" aria-selected="true">
-          <span class="tab-icon">🎨</span>
+
           <span>Colores</span>
         </button>
         <button type="button" class="tool-tab-btn" data-tab="tab-textos" role="tab" aria-selected="false">
-          <span class="tab-icon">🔤</span>
+
           <span>Textos</span>
         </button>
         <button type="button" class="tool-tab-btn" data-tab="tab-logos" role="tab" aria-selected="false">
-          <span class="tab-icon">🖼️</span>
+
           <span>Imágenes</span>
         </button>
       </div>
 
       <!-- TAB 1: ASIGNACIÓN DE COLORES -->
       <div class="tab-pane active" id="tab-colores" role="tabpanel">
-        
+
         <!-- Dropdown ¿Qué vas a pintar? -->
         <div class="section-box">
           <label class="section-label" for="partSelectorDropdown">
-            <span>✂️</span>
-            <span>¿Qué pieza deseas pintar?</span>
+
+            <span>Pieza seleccionada</span>
           </label>
           <select id="partSelectorDropdown" class="part-selector-dropdown">
             <!-- Se llena dinámicamente según los cortes del modelo -->
@@ -193,8 +193,8 @@
         <!-- Paleta de Telas Reales Chilenas -->
         <div class="section-box">
           <span class="section-label">
-            <span>🧵</span>
-            <span>Colores de Tela Reales (Franela Reactiva)</span>
+
+            <span>Colores de franela</span>
           </span>
           <div class="palette-grid" id="paletteGrid">
             <!-- Se generan dinámicamente las muestras con JS -->
@@ -211,16 +211,16 @@
 
       <!-- TAB 2: TEXTOS Y APODOS (BORDADOS) -->
       <div class="tab-pane" id="tab-textos" role="tabpanel">
-        
+
         <!-- Lista de Textos Añadidos -->
         <div class="section-box">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span class="section-label">
-              <span>📝</span>
+
               <span>Textos en el Polerón</span>
             </span>
             <button type="button" class="btn-add-layer" id="btnAddText">
-              <span>➕ Agregar Texto</span>
+              <span>Agregar Texto</span>
             </button>
           </div>
           <div class="layers-list-container" id="textLayersList">
@@ -231,7 +231,7 @@
         <!-- Editor del Texto Seleccionado -->
         <div class="section-box" id="activeTextEditor">
           <span class="section-label">
-            <span>✏️</span>
+
             <span id="activeTextEditorTitle">Editar Texto Seleccionado</span>
           </span>
 
@@ -260,11 +260,11 @@
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <label class="form-label" for="sliderTextSize">Tamaño de Letra</label>
-              <span id="labelValTextSize" class="size-badge">22px</span>
+              <span id="labelValTextSize" class="size-badge">14px</span>
             </div>
             <div class="size-control-row">
               <button type="button" class="btn-step-size" id="btnTextSizeDown" aria-label="Reducir tamaño">−</button>
-              <input type="range" id="sliderTextSize" min="10" max="44" value="22" class="range-slider">
+              <input type="range" id="sliderTextSize" min="10" max="44" value="14" class="range-slider">
               <button type="button" class="btn-step-size" id="btnTextSizeUp" aria-label="Aumentar tamaño">+</button>
             </div>
           </div>
@@ -313,7 +313,7 @@
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <label class="form-label">Posición Rápida</label>
-              <span style="font-size: 0.72rem; color: #00b0d0;">💡 O arrastra en el polerón</span>
+              <span style="font-size: 0.72rem; color: var(--accent);">O arrastra en el polerón</span>
             </div>
             <div class="position-selector-grid">
               <button type="button" class="pos-btn" id="btnPosArriba">Arriba</button>
@@ -326,7 +326,7 @@
 
           <div class="form-group" style="margin-top: 10px;">
             <button type="button" class="btn-danger-outline" id="btnDeleteCurrentText" style="width: 100%;">
-              <span>🗑️ Eliminar este texto</span>
+              <span>Eliminar este texto</span>
             </button>
           </div>
         </div>
@@ -335,14 +335,14 @@
 
       <!-- TAB 3: IMÁGENES / ESTAMPADOS Y LOGOS -->
       <div class="tab-pane" id="tab-logos" role="tabpanel">
-        
+
         <!-- Subir Nueva Imagen -->
         <div class="section-box">
           <span class="section-label">
-            <span>📤</span>
+
             <span>Subir Nueva Imagen / Insignia</span>
           </span>
-          <p style="font-size: 0.76rem; color: #94a3b8; margin: 2px 0 8px 0;">
+          <p style="font-size: 0.76rem; color: var(--text-secondary); margin: 2px 0 8px 0;">
             Puedes agregar varias imágenes o insignias tanto en el frente como en la espalda.
           </p>
 
@@ -365,7 +365,7 @@
         <!-- Lista de Imágenes Añadidas -->
         <div class="section-box">
           <span class="section-label">
-            <span>🖼️</span>
+
             <span>Imágenes en el Polerón</span>
           </span>
           <div class="layers-list-container" id="imageLayersList">
@@ -376,7 +376,7 @@
         <!-- Editor de Imagen Seleccionada -->
         <div class="section-box" id="activeImageEditor" style="display: none;">
           <span class="section-label">
-            <span>⚙️</span>
+
             <span id="activeImageEditorTitle">Ajustar Imagen Seleccionada</span>
           </span>
 
@@ -421,7 +421,7 @@
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <label class="form-label">Posición Rápida</label>
-              <span style="font-size: 0.72rem; color: #00b0d0;">💡 O arrastra en el polerón</span>
+              <span style="font-size: 0.72rem; color: var(--accent);">O arrastra en el polerón</span>
             </div>
             <div class="position-selector-grid">
               <button type="button" class="pos-btn" id="btnImgPosArriba">Arriba</button>
@@ -434,7 +434,7 @@
 
           <div class="form-group" style="margin-top: 10px;">
             <button type="button" class="btn-danger-outline" id="btnDeleteCurrentImage" style="width: 100%;">
-              <span>🗑️ Eliminar esta imagen</span>
+              <span>Eliminar esta imagen</span>
             </button>
           </div>
         </div>
@@ -447,7 +447,7 @@
          ÁREA PRINCIPAL: LIENZO DE POLERÓN (FRENTE Y ESPALDA)
          ----------------------------------------------------------------------- -->
     <section class="mockup-stage-area">
-      
+
       <!-- Barra Superior del Lienzo -->
       <div class="stage-top-bar">
         <!-- Alternador en dispositivos móviles -->
@@ -458,15 +458,15 @@
         </div>
 
         <div class="interactive-hint">
-          <span>💡</span>
-          <span>Tip: Haz clic directamente en cualquier parte del polerón para pintarla</span>
+
+          <span>Selecciona una pieza del polerón para cambiar su color.</span>
         </div>
       </div>
 
       <!-- Contenedor del Lienzo SVG -->
       <div class="mockup-canvas-wrapper" id="mockupCanvasWrapper">
         <div class="sweatshirt-dual-view">
-          
+
           <!-- Vista Frente -->
           <div class="view-card" id="viewCardFront">
             <span class="view-card-badge">Vista Frontal</span>
@@ -490,26 +490,26 @@
       <div class="stage-action-bar">
         <div class="action-buttons-group">
           <!-- Botón de Cotización por WhatsApp con Desglose -->
-          <button type="button" class="btn-action btn-roster-open" id="btnOpenRosterModal"><span>📋</span><span>Lista de Curso (<strong id="rosterCountBadge">0</strong>)</span></button>
+          <button type="button" class="btn-action btn-roster-open" id="btnOpenRosterModal"><span>Lista del curso (<strong id="rosterCountBadge">0</strong>)</span></button>
           <button type="button" class="btn-action btn-whatsapp-quote" id="btnWhatsAppQuote">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
             </svg>
-            <span>Enviar Diseño por WhatsApp</span>
+            <span>Cotizar por WhatsApp</span>
           </button>
 
           <!-- Descargar Mockup en PNG -->
           <button type="button" class="btn-action btn-download-png" id="btnDownloadPng">
-            <span>📥</span>
-            <span>Descargar Imagen (PNG)</span>
+
+            <span>Descargar PNG</span>
           </button>
         </div>
 
         <div>
-          <!-- Reiniciar Colores -->
+          <!-- Reiniciar diseño -->
           <button type="button" class="btn-action btn-reset-all" id="btnResetAll">
-            <span>🗑️</span>
-            <span>Reiniciar Colores</span>
+
+            <span>Reiniciar diseño</span>
           </button>
         </div>
       </div>
@@ -546,7 +546,7 @@
       <!-- Cabecera -->
       <div class="roster-header">
         <div class="roster-title-box">
-          <h3 id="rosterModalTitle">📋 Lista de Curso: Apodos y Tallas</h3>
+          <h3 id="rosterModalTitle">Lista de Curso: Apodos y Tallas</h3>
           <p>Organiza los nombres, apodos a bordar y tallas de cada alumno para cotizar con precisión</p>
         </div>
         <button type="button" class="btn-close-roster" id="btnCloseRosterModal" aria-label="Cerrar ventana">✕</button>
@@ -594,7 +594,7 @@
             </select>
           </div>
           <button type="button" class="btn-add-student" id="btnAddStudent">
-            <span>➕</span>
+
             <span>Agregar</span>
           </button>
         </form>
@@ -602,7 +602,7 @@
         <!-- Pestaña colapsable para pegar desde Excel -->
         <div class="roster-bulk-toggle">
           <button type="button" class="btn-toggle-bulk" id="btnToggleBulk">
-            <span>📋</span>
+
             <span>¿Tienes la lista en Excel o WhatsApp? Haz clic para pegar en bloque</span>
           </button>
           <div class="roster-bulk-container" id="rosterBulkContainer" style="display: none;">
@@ -642,11 +642,11 @@
       <div class="roster-footer">
         <div class="roster-footer-left">
           <button type="button" class="btn-roster-export" id="btnExportCsv">
-            <span>📥</span>
+
             <span>Descargar Lista en Excel (.CSV)</span>
           </button>
           <button type="button" class="btn-roster-clear" id="btnClearRoster">
-            <span>🗑️ Limpiar Lista</span>
+            <span>Limpiar Lista</span>
           </button>
         </div>
         <div class="roster-footer-right">
@@ -662,8 +662,9 @@
        MODAL DE SELECCIÓN DE MODELOS Y CORTES
        ========================================================================= -->
   <div class="model-picker-modal active" id="modelPickerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="picker-brand"><a href="index.html"><img src="assets/images/logo-serendipia.png" alt="Serendipia Creaciones"></a><a href="index.html">← Volver al inicio</a></div>
     <div class="modal-dialog">
-      
+
       <!-- Cabecera del Modal -->
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 12px;">
@@ -672,7 +673,7 @@
             <span>Tipos</span>
           </button>
           <div class="modal-title-box">
-            <h3 id="modalTitle">Paso 1: Elige tu Tipo de Polerón</h3>
+            <span class="step-label">Personalizador · <span id="stepLabel">Paso 1 de 2</span></span><h2 id="modalTitle" tabindex="-1">Elige tu polerón</h2>
             <p id="modalSubtitle">Selecciona una de nuestras 5 familias de polerones para ver sus cortes</p>
           </div>
         </div>

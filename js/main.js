@@ -50,8 +50,3 @@ for (const button of filters) {
     }
   });
 }
-const posts = document.querySelector("#posts");
-posts.addEventListener("toggle", () => {
-  const template = posts.querySelector("template");
-  if (posts.open && template) template.replaceWith(template.content);
-});

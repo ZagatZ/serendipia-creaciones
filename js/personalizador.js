@@ -159,7 +159,7 @@
         view: 'espalda', // 'espalda' | 'frente'
         x: 200,
         y: 160,
-        size: 22,
+        size: 14,
         font: "'Plus Jakarta Sans', sans-serif",
         color: '#ffffff',
         isNick: false
@@ -170,7 +170,7 @@
         view: 'espalda',
         x: 200,
         y: 200,
-        size: 13,
+        size: 11,
         font: "'Plus Jakarta Sans', sans-serif",
         color: '#ffffff',
         isNick: true
@@ -317,7 +317,7 @@
     setupEventListeners();
     setupTabNavigation();
     // Mostrar Paso 1 (Elección de Tipo de Polerón) al abrir la página
-    elements.modelPickerModal.classList.add('active');
+    setDialog(elements.modelPickerModal, true);
     renderModalFamiliesStep();
   }
 
@@ -327,10 +327,12 @@
   function renderPaletteSwatches() {
     elements.paletteGrid.innerHTML = '';
     FABRIC_COLORS.forEach(color => {
-      const swatch = document.createElement('div');
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
       swatch.className = 'color-swatch';
       swatch.style.backgroundColor = color.hex;
       swatch.title = color.name;
+      swatch.setAttribute('aria-label', color.name);
       swatch.setAttribute('data-hex', color.hex);
       swatch.setAttribute('data-name', color.name);
 
@@ -358,7 +360,9 @@
 
     // Actualizar clase activa en swatches
     document.querySelectorAll('.color-swatch').forEach(s => {
-      s.classList.toggle('active', s.getAttribute('data-hex').toLowerCase() === effectiveHex.toLowerCase());
+      const selected = s.dataset.hex.toLowerCase() === effectiveHex.toLowerCase();
+      s.classList.toggle('active', selected);
+      s.setAttribute('aria-pressed', String(selected));
     });
   }
 
@@ -1064,6 +1068,7 @@
       card.addEventListener('click', (e) => {
         if (e.target.closest('.layer-btn-delete')) return;
         state.activeTextId = item.id;
+        revealLayer(item.view);
         renderTextList();
         renderActiveTextEditor();
         updateTextOverlays();
@@ -1150,14 +1155,30 @@
     }
   }
 
+  // Al editar una capa oculta, muestra su cara sin alterar la vista doble.
+  function revealLayer(view) {
+    if (state.activeView !== 'ambos' && state.activeView !== view) {
+      document.querySelector('.view-pill-btn[data-view="' + view + '"]').click();
+    }
+  }
+
+  // Busca espacio en el torso sin desplazar las capas que ya colocó el usuario.
+  function initialLayerY(view, size, positions) {
+    const layers = [...state.texts, ...state.images].filter(layer => layer.view === view);
+    return positions.find(y => layers.every(layer =>
+      Math.abs(layer.y - y) >= (layer.size + size) / 2 + 6
+    )) ?? positions[0];
+  }
+
   function addNewText() {
+    const view = state.activeView === 'espalda' ? 'espalda' : 'frente';
     const newId = 't_' + Date.now();
     const newText = {
       id: newId,
       text: 'NUEVO TEXTO',
-      view: 'frente',
+      view,
       x: 200,
-      y: 155,
+      y: initialLayerY(view, 20, [155, 235, 195, 275, 305]),
       size: 20,
       font: "'Plus Jakarta Sans', sans-serif",
       color: '#ffffff',
@@ -1223,6 +1244,7 @@
       card.addEventListener('click', (e) => {
         if (e.target.closest('.layer-btn-delete')) return;
         state.activeImageId = img.id;
+        revealLayer(img.view);
         renderImageList();
         renderActiveImageEditor();
         updateImagesOverlays();
@@ -1292,8 +1314,10 @@
 
   function addNewImage(dataUrl, view) {
     const newId = 'img_' + Date.now();
-    const defaultPos = view === 'frente' ? { x: 240, y: 140 } : { x: 200, y: 220 };
     const defaultSize = view === 'frente' ? 45 : 95;
+    const defaultPos = view === 'frente'
+      ? { x: 240, y: initialLayerY(view, defaultSize, [140, 210, 270]) }
+      : { x: 200, y: initialLayerY(view, defaultSize, [220, 270, 300]) };
 
     const newImg = {
       id: newId,
@@ -1306,6 +1330,7 @@
 
     state.images.push(newImg);
     state.activeImageId = newId;
+    revealLayer(view);
     renderImageList();
     updateImagesOverlays();
     showToast(`Imagen agregada en: ${view.toUpperCase()}`);
@@ -1496,7 +1521,7 @@
   function setupModalPicker() {
     // Abrir modal siempre iniciando en Paso 1 (Familias)
     elements.btnChangeModel.addEventListener('click', () => {
-      elements.modelPickerModal.classList.add('active');
+      setDialog(elements.modelPickerModal, true);
       renderModalFamiliesStep();
     });
 
@@ -1510,22 +1535,23 @@
     // Cerrar modal (solo disponible cuando ya eligió su primer modelo)
     elements.btnCloseModal.addEventListener('click', () => {
       if (!state.hasPickedInitialModel) return;
-      elements.modelPickerModal.classList.remove('active');
+      setDialog(elements.modelPickerModal, false);
     });
 
     elements.modelPickerModal.addEventListener('click', (e) => {
       if (e.target === elements.modelPickerModal && state.hasPickedInitialModel) {
-        elements.modelPickerModal.classList.remove('active');
+        setDialog(elements.modelPickerModal, false);
       }
     });
   }
 
   function renderModalFamiliesStep() {
     if (elements.modalTitle) {
-      elements.modalTitle.textContent = 'Paso 1: Elige tu Tipo de Polerón';
+      document.getElementById('stepLabel').textContent = 'Paso 1 de 2';
+      elements.modalTitle.innerHTML = 'Elige tu <em>polerón</em>';
     }
     if (elements.modalSubtitle) {
-      elements.modalSubtitle.textContent = 'Selecciona una de nuestras 5 líneas principales para ver sus cortes disponibles';
+      elements.modalSubtitle.textContent = 'Explora los cinco modelos y elige uno para ver sus cortes.';
     }
     if (elements.btnBackToFamilies) {
       elements.btnBackToFamilies.style.display = 'none';
@@ -1538,6 +1564,8 @@
     }
 
     elements.submodelsGrid.innerHTML = '';
+    elements.modelPickerModal.scrollTop = 0;
+    elements.modalTitle.focus({ preventScroll: true });
     elements.submodelsGrid.classList.add('families-mode');
 
     Object.keys(CATALOG).forEach(catKey => {
@@ -1546,7 +1574,8 @@
       const count = cat.submodels.length;
       const countLabel = count === 1 ? '1 corte' : `${count} cortes`;
 
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = 'family-card';
 
       const miniSvg = buildSvgMarkup({
@@ -1562,10 +1591,10 @@
         </div>
         <div class="family-card-info">
           <div class="family-card-title">
-            <span>${cat.icon} ${cat.name}</span>
+            <span>${cat.name}</span>
           </div>
           <p class="family-card-desc">${FAMILY_DESCRIPTIONS[catKey] || ''}</p>
-          <span class="family-card-cta">Ver diseños de ${cat.name} →</span>
+          <span class="family-card-cta">Ver cortes →</span>
         </div>
       `;
 
@@ -1608,7 +1637,7 @@
       const cat = CATALOG[key];
       const btn = document.createElement('button');
       btn.className = `cat-tab-btn cat-${key} ${key === currentCat ? 'active' : ''}`;
-      btn.innerHTML = `<span>${cat.icon}</span><span>${cat.name}</span>`;
+      btn.innerHTML = `<span>${cat.name}</span>`;
 
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1623,10 +1652,11 @@
   function renderModalSubmodels(catKey) {
     const cat = CATALOG[catKey];
     if (elements.modalTitle) {
-      elements.modalTitle.textContent = `Paso 2: Elige el Corte (${cat.name})`;
+      document.getElementById('stepLabel').textContent = 'Paso 2 de 2';
+      elements.modalTitle.textContent = `Elige el corte · ${cat.name}`;
     }
     if (elements.modalSubtitle) {
-      elements.modalSubtitle.textContent = 'Haz clic en el corte que deseas personalizar con los colores de tu curso';
+      elements.modalSubtitle.textContent = 'Después podrás personalizar cada pieza, añadir textos y subir imágenes.';
     }
     if (elements.btnBackToFamilies) {
       elements.btnBackToFamilies.style.display = 'flex';
@@ -1636,10 +1666,13 @@
     }
 
     elements.submodelsGrid.innerHTML = '';
+    elements.modelPickerModal.scrollTop = 0;
+    elements.modalTitle.focus({ preventScroll: true });
     elements.submodelsGrid.classList.remove('families-mode');
 
     cat.submodels.forEach(sub => {
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = `submodel-card ${state.hasPickedInitialModel && sub.id === state.submodelId ? 'current-selected' : ''}`;
 
       // Generar miniatura limpia en blanco
@@ -1690,7 +1723,7 @@
       card.addEventListener('click', () => {
         state.hasPickedInitialModel = true;
         setSubmodel(catKey, sub.id);
-        elements.modelPickerModal.classList.remove('active');
+        setDialog(elements.modelPickerModal, false);
         showToast(`Modelo seleccionado: ${sub.name}`);
       });
 
@@ -2065,20 +2098,20 @@ ${colorsList}${extraDetails}${rosterDetails}
   function setupRosterListeners() {
     if (elements.btnOpenRosterModal) {
       elements.btnOpenRosterModal.addEventListener('click', () => {
-        if (elements.rosterModal) elements.rosterModal.classList.add('active');
+        if (elements.rosterModal) setDialog(elements.rosterModal, true);
         renderRoster();
       });
     }
 
     if (elements.btnCloseRosterModal) {
       elements.btnCloseRosterModal.addEventListener('click', () => {
-        if (elements.rosterModal) elements.rosterModal.classList.remove('active');
+        if (elements.rosterModal) setDialog(elements.rosterModal, false);
       });
     }
 
     if (elements.btnDoneRoster) {
       elements.btnDoneRoster.addEventListener('click', () => {
-        if (elements.rosterModal) elements.rosterModal.classList.remove('active');
+        if (elements.rosterModal) setDialog(elements.rosterModal, false);
         showToast('Lista de alumnos guardada');
       });
     }
@@ -2086,7 +2119,7 @@ ${colorsList}${extraDetails}${rosterDetails}
     if (elements.rosterModal) {
       elements.rosterModal.addEventListener('click', (e) => {
         if (e.target === elements.rosterModal) {
-          elements.rosterModal.classList.remove('active');
+          setDialog(elements.rosterModal, false);
         }
       });
     }
@@ -2217,6 +2250,7 @@ ${colorsList}${extraDetails}${rosterDetails}
         const item = getActiveText();
         if (item) {
           item.view = 'frente';
+          revealLayer(item.view);
           item.x = 200;
           item.y = 155;
           item.posPreset = 'centro';
@@ -2232,6 +2266,7 @@ ${colorsList}${extraDetails}${rosterDetails}
         const item = getActiveText();
         if (item) {
           item.view = 'espalda';
+          revealLayer(item.view);
           item.x = 200;
           item.y = 160;
           item.posPreset = 'centro';
@@ -2488,6 +2523,7 @@ ${colorsList}${extraDetails}${rosterDetails}
         const item = getActiveImage();
         if (item) {
           item.view = 'frente';
+          revealLayer(item.view);
           item.x = 240;
           item.y = 140;
           item.posPreset = 'pecho_izq';
@@ -2500,6 +2536,7 @@ ${colorsList}${extraDetails}${rosterDetails}
         const item = getActiveImage();
         if (item) {
           item.view = 'espalda';
+          revealLayer(item.view);
           item.x = 200;
           item.y = 220;
           item.posPreset = 'centro';
@@ -2680,6 +2717,11 @@ ${colorsList}${extraDetails}${rosterDetails}
         btn.classList.add('active');
         const view = btn.getAttribute('data-view');
         state.activeView = view;
+        if (view !== 'ambos') {
+          state.newImageUploadTarget = view;
+          elements.btnUploadTargetFrente.classList.toggle('active', view === 'frente');
+          elements.btnUploadTargetEspalda.classList.toggle('active', view === 'espalda');
+        }
 
         if (view === 'frente') {
           if (sweatshirtContainer) sweatshirtContainer.classList.add('single-view');
@@ -2717,7 +2759,7 @@ ${colorsList}${extraDetails}${rosterDetails}
             view: 'espalda',
             x: 200,
             y: 160,
-            size: 22,
+            size: 14,
             font: "'Plus Jakarta Sans', sans-serif",
             color: '#ffffff',
             isNick: false
@@ -2728,7 +2770,7 @@ ${colorsList}${extraDetails}${rosterDetails}
             view: 'espalda',
             x: 200,
             y: 200,
-            size: 13,
+            size: 11,
             font: "'Plus Jakarta Sans', sans-serif",
             color: '#ffffff',
             isNick: true
@@ -2775,6 +2817,30 @@ ${colorsList}${extraDetails}${rosterDetails}
   }
 
   // Arrancar aplicación cuando el DOM esté listo
+  // Limita el foco al diálogo visible y lo devuelve al control que lo abrió.
+  function setDialog(dialog, open) {
+    dialog.classList.toggle('active', open);
+    for (const section of document.querySelectorAll('body > header, body > main, body > footer')) {
+      section.inert = open;
+    }
+    const roster = dialog === elements.rosterModal;
+    if (!open) {
+      (roster ? elements.btnOpenRosterModal : elements.btnChangeModel).focus({ preventScroll: true });
+    } else if (roster) {
+      elements.btnCloseRosterModal.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (elements.rosterModal.classList.contains('active')) {
+      elements.btnCloseRosterModal.click();
+    } else if (elements.modelPickerModal.classList.contains('active')) {
+      if (state.hasPickedInitialModel) elements.btnCloseModal.click();
+      else renderModalFamiliesStep();
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', init);
 
 })();
