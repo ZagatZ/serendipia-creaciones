@@ -50,3 +50,73 @@ for (const button of filters) {
     }
   });
 }
+
+// Instagram comunica la altura real de cada publicación tras cargar y redimensionar.
+const instagramFrames = [...document.querySelectorAll(".ig-card iframe")];
+const pendingEmbeds = new Map();
+const loadedEmbeds = new WeakSet();
+
+function checkEmbed(frame) {
+  if (pendingEmbeds.has(frame) || loadedEmbeds.has(frame)) return;
+  const timer = setTimeout(() => {
+    const status = document.createElement("p");
+    status.className = "ig-status";
+    status.textContent =
+      "Instagram no responde. Puedes abrirlo con el enlace de abajo.";
+    frame.before(status);
+    frame.style.height = "1px";
+    frame.tabIndex = -1;
+  }, 15000);
+  pendingEmbeds.set(frame, timer);
+}
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://www.instagram.com" || !event.source) return;
+  const frame = instagramFrames.find(
+    (item) => item.contentWindow === event.source,
+  );
+  if (!frame) return;
+  let message = event.data;
+  if (typeof message === "string") {
+    try {
+      message = JSON.parse(message);
+    } catch {
+      return;
+    }
+  }
+  // El perfil puede aplazar la medición hasta que vuelve a estar visible.
+  if (
+    message?.type === "MOUNTED" &&
+    !frame.parentElement.querySelector(".ig-status")
+  ) {
+    clearTimeout(pendingEmbeds.get(frame));
+    pendingEmbeds.delete(frame);
+    loadedEmbeds.add(frame);
+    return;
+  }
+  const height = message?.details?.height;
+  if (
+    message?.type !== "MEASURE" ||
+    !Number.isFinite(height) ||
+    height < 180 ||
+    height > 2400
+  )
+    return;
+  clearTimeout(pendingEmbeds.get(frame));
+  pendingEmbeds.delete(frame);
+  loadedEmbeds.add(frame);
+  frame.parentElement.querySelector(".ig-status")?.remove();
+  frame.removeAttribute("tabindex");
+  frame.style.height = Math.ceil(height) + "px";
+});
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      checkEmbed(entry.target);
+      observer.unobserve(entry.target);
+    }
+  });
+  instagramFrames.forEach((frame) => observer.observe(frame));
+}
