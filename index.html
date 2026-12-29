@@ -86,7 +86,9 @@
     />
 
     <!-- Hoja de Estilos CSS -->
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/theme.css" />
 
     <!-- Datos Estructurados JSON-LD (Schema.org) para Prioridad en Google SERP y Rich Snippets -->
     <script type="application/ld+json">
@@ -344,38 +346,46 @@
           <a href="#servicios">Catálogo</a><a href="#proceso">Cómo trabajamos</a
           ><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
         </nav>
-        <a
-          class="btn dark"
-          href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20un%20proyecto"
-          ><img
-            class="wa-icon"
-            src="assets/images/whatsapp.svg"
-            width="21"
-            height="21"
-            alt=""
-          />
-          WhatsApp</a
-        >
-        <button
-          id="toggle"
-          aria-expanded="false"
-          aria-label="Menú"
-          aria-controls="menu"
-        >
-          <svg
-            aria-hidden="true"
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+        <div class="bar-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            aria-label="Modo oscuro"
+            aria-pressed="false"
+          ></button
+          ><a
+            class="btn dark"
+            href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20un%20proyecto"
+            ><img
+              class="wa-icon"
+              src="assets/images/whatsapp.svg"
+              width="21"
+              height="21"
+              alt=""
+            />
+            WhatsApp</a
           >
-            <path d="M3 7h18M3 16h18" />
-          </svg>
-        </button>
+          <button
+            id="toggle"
+            aria-expanded="false"
+            aria-label="Menú"
+            aria-controls="menu"
+          >
+            <svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18M3 16h18" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main>
