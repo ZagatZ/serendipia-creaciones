@@ -28,6 +28,7 @@ function animateIn(element, from, duration = 440, delay = 0) {
 // Mantener la foto anterior hasta que el navegador decodifique la siguiente.
 function replacePhoto(image, url, alt, step) {
   const stage = image.parentElement;
+  image.style.visibility = "";
   image.classList.add("changed");
   stage.querySelector(".outgoing")?.remove();
   const transition =
@@ -41,11 +42,14 @@ function replacePhoto(image, url, alt, step) {
     image.after(outgoing);
   }
   image.getAnimations?.().forEach((animation) => animation.cancel());
+  // Evitar que asome la foto nueva detrás de una prenda transparente.
+  if (outgoing) image.style.visibility = "hidden";
   image.src = url;
   image.alt = alt;
   if (!outgoing) return;
   const reveal = () => {
     if (!outgoing.isConnected) return;
+    image.style.visibility = "";
     if (reducedMotion.matches) return outgoing.remove();
     // Las dos imágenes viajan juntas, sin dejar el lienzo en blanco.
     const timing = {
@@ -67,7 +71,7 @@ function replacePhoto(image, url, alt, step) {
           opacity: 0.35,
         },
       ],
-      timing,
+      { ...timing, fill: "forwards" },
     );
     fade.onfinish = fade.oncancel = () => outgoing.remove();
   };
@@ -83,7 +87,10 @@ const slides = [
     "portada-deportivo",
     "Polerón deportivo negro y amarillo del club Barrio Norte",
   ],
-  ["bordadora", "Bordadora del taller trabajando en un parche de Nat-Run"],
+  [
+    "bordadora-marley",
+    "Retrato de Bob Marley bordado en hilo negro sobre tela blanca en el taller",
+  ],
 ];
 const photo = document.querySelector(".hero figure img");
 const carousel = document.querySelector(".carousel-toggle");
@@ -114,10 +121,16 @@ function setPaused(value) {
   scheduleSlide();
 }
 carousel.hidden = false;
+for (const button of document.querySelectorAll(".carousel-arrow")) {
+  button.hidden = false;
+  button.addEventListener("click", () =>
+    moveSlide(Number(button.dataset.step)),
+  );
+}
 carousel.addEventListener("click", (event) => {
   if (event.detail === 0) setPaused(!paused);
 });
-carousel.addEventListener("keydown", (event) => {
+carousel.parentElement.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     moveSlide(event.key === "ArrowLeft" ? -1 : 1);

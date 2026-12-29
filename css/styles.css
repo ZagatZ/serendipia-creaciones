@@ -507,7 +507,15 @@ footer {
 }
 #posts .grid {
   margin: 20px 0 36px;
-  align-items: start;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+#posts .grid .ig-card {
+  display: flex;
+  flex-direction: column;
+}
+#posts .grid .ig-card a {
+  margin-top: auto;
 }
 .ig-card {
   width: 100%;
@@ -681,7 +689,7 @@ nav a:hover {
     ),
     radial-gradient(ellipse at 35% 36%, #fff 2%, #c2f3fa 66%, #8be1ee);
 }
-.hero figure img:not([src$="bordadora.webp"]) {
+.hero figure img[src*="portada-"] {
   object-fit: contain;
   padding: 6% 4%;
   filter: drop-shadow(0 13px 10px #211b1626);
@@ -1001,6 +1009,37 @@ details[open] > summary {
   color: var(--magenta);
 }
 
+.carousel-arrow {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #17181bdb;
+  color: white;
+  border: 1px solid #ffffff59;
+}
+.carousel-arrow::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateX(2px) rotate(-135deg);
+}
+.carousel-arrow[data-step="1"] {
+  left: 68px;
+}
+.carousel-arrow[data-step="1"]::before {
+  transform: translateX(-2px) rotate(45deg);
+}
+.carousel-arrow:is(:hover, :focus-visible) {
+  background: var(--cyan);
+  color: #17181b;
+}
 .carousel-toggle {
   position: absolute;
   inset: 0;
