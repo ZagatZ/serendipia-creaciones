@@ -76,39 +76,69 @@ function replacePhoto(image, url, alt, step) {
 
 const slides = [
   [
-    "americano-azul",
-    "Polerones generacionales",
+    "portada-americano-azul",
     "Polerón americano azul con mangas blancas y bordado CM",
   ],
   [
-    "deportivo",
-    "Buzos escolares y deportivos",
+    "portada-deportivo",
     "Polerón deportivo negro y amarillo del club Barrio Norte",
   ],
-  [
-    "chaqueta-seguridad",
-    "Ropa de trabajo",
-    "Insignia de seguridad bordada en chaqueta acolchada",
-  ],
+  ["bordadora", "Bordadora del taller trabajando en un parche de Nat-Run"],
 ];
+const photo = document.querySelector(".hero figure img");
+const carousel = document.querySelector(".carousel-toggle");
 let current = 0;
-const photo = document.querySelector("figure img");
-const caption = document.querySelector("figcaption span");
+let paused = reducedMotion.matches;
+let visible = true;
+let slideTimer;
+
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (!paused && visible && !document.hidden) {
+    slideTimer = setTimeout(() => moveSlide(1), 5000);
+  }
+}
 function moveSlide(step) {
   current = (current + step + slides.length) % slides.length;
-  const [src, name, alt] = slides[current];
+  const [src, alt] = slides[current];
   replacePhoto(photo, "assets/images/" + src + ".webp", alt, step);
-  caption.replaceChildren(
-    Object.assign(document.createElement("small"), {
-      textContent: "0" + (current + 1) + " / 0" + slides.length,
-    }),
-    name,
-  );
-  animateIn(caption, { opacity: 0, transform: "translateY(32px)" }, 600, 180);
+  scheduleSlide();
 }
-document.querySelectorAll("figcaption button").forEach((button, index) => {
-  button.addEventListener("click", () => moveSlide(index ? 1 : -1));
+function setPaused(value) {
+  paused = value;
+  carousel.classList.toggle("paused", paused);
+  carousel.setAttribute(
+    "aria-label",
+    paused ? "Reproducir carrusel" : "Pausar carrusel",
+  );
+  scheduleSlide();
+}
+carousel.hidden = false;
+carousel.addEventListener("click", (event) => {
+  if (event.detail === 0) setPaused(!paused);
 });
+carousel.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveSlide(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+carousel.addEventListener("pointerdown", () => {
+  clearTimeout(slideTimer);
+});
+for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+  carousel.addEventListener(event, scheduleSlide);
+document.addEventListener("visibilitychange", scheduleSlide);
+reducedMotion.addEventListener("change", () =>
+  setPaused(reducedMotion.matches),
+);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    scheduleSlide();
+  }).observe(carousel);
+}
+setPaused(paused);
 const filters = document.querySelectorAll(".filters button");
 for (const button of filters) {
   button.addEventListener("click", () => {
@@ -332,7 +362,7 @@ window.addEventListener("resize", () => {
   if (viewer.open) resetZoom();
 });
 
-function enableGestures(surface, move, canZoom = false) {
+function enableGestures(surface, move, canZoom = false, onTap = null) {
   const points = new Map();
   let start, pinch, lastTap;
   function position(event) {
@@ -353,7 +383,7 @@ function enableGestures(surface, move, canZoom = false) {
   surface.addEventListener("pointerdown", (event) => {
     if (
       event.button !== 0 ||
-      event.target.closest("button") ||
+      (canZoom && event.target.closest("button")) ||
       points.size >= (canZoom ? 2 : 1)
     )
       return;
@@ -414,6 +444,8 @@ function enableGestures(surface, move, canZoom = false) {
     ) {
       lastTap = null;
       move(dx < 0 ? 1 : -1);
+    } else if (onTap && Math.hypot(dx, dy) < 10) {
+      onTap();
     } else if (
       canZoom &&
       Math.hypot(dx, dy) < 9 &&
@@ -433,7 +465,7 @@ function enableGestures(surface, move, canZoom = false) {
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
     surface.addEventListener(name, release);
 }
-enableGestures(photo.parentElement, moveSlide);
+enableGestures(carousel, moveSlide, false, () => setPaused(!paused));
 enableGestures(stage, changePhoto, true);
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {

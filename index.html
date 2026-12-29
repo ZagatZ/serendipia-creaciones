@@ -461,43 +461,16 @@
         <figure aria-label="Prendas del taller" aria-roledescription="carrusel">
           <img
             draggable="false"
-            src="assets/images/americano-azul.webp"
+            src="assets/images/portada-americano-azul.webp"
             alt="Polerón americano azul con mangas blancas y bordado CM"
             fetchpriority="high"
           />
-          <figcaption>
-            <span aria-live="polite"
-              ><small>01 / 03</small>Polerones generacionales</span
-            ><button aria-label="Anterior">
-              <svg
-                aria-hidden="true"
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg></button
-            ><button aria-label="Siguiente">
-              <svg
-                aria-hidden="true"
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </button>
-          </figcaption>
+          <button
+            type="button"
+            class="carousel-toggle"
+            aria-label="Pausar carrusel"
+            hidden
+          ></button>
         </figure>
       </section>
       <section class="wrap block" id="servicios">
