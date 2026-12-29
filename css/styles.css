@@ -514,6 +514,11 @@ footer {
   display: flex;
   flex-direction: column;
 }
+/* Completar la altura con el fondo de Instagram sin deformar el contenido. */
+#posts .grid .ig-card iframe:not([tabindex="-1"]) {
+  flex-grow: 1;
+  background: white;
+}
 #posts .grid .ig-card a {
   margin-top: auto;
 }
