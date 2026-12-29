@@ -492,22 +492,16 @@
           <!-- Botón de Cotización por WhatsApp con Desglose -->
           <button type="button" class="btn-action btn-roster-open" id="btnOpenRosterModal"><span>Lista del curso (<strong id="rosterCountBadge">0</strong>)</span></button>
           <button type="button" class="btn-action btn-whatsapp-quote" id="btnWhatsAppQuote">
-            <svg
-            aria-hidden="true"
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M4 17a10 10 0 1 1 4 4L2 22z M8 7l2 3-1 1q1 3 4 4l1-1 3 1q0 4-4 2Q7 15 6.8 9Q7 7 8 7Z"
-            />
-          </svg>
+            <img class="wa-icon" src="assets/images/whatsapp.svg" width="21" height="21" alt="">
             <span>Cotizar por WhatsApp</span>
+          </button>
+
+          <button type="button" class="btn-action btn-share-design" id="btnShareDesign">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <path d="M9 10.5l6-4M9 13.5l6 4"/>
+            </svg>
+            Compartir diseño
           </button>
 
           <!-- Descargar Mockup en PNG -->
@@ -708,6 +702,28 @@
   </div>
 
   <!-- Notificación Toast Flotante -->
+  <dialog id="designShare" aria-labelledby="shareHeading">
+    <div class="share-header">
+      <h2 id="shareHeading">Compartir diseño</h2>
+      <form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form>
+    </div>
+    <img id="sharePreview" alt="Vista frontal y trasera del diseño" hidden>
+    <p id="shareStatus" role="status"></p>
+    <div class="share-options">
+      <button type="button" id="nativeShare" hidden>Compartir imagen</button>
+      <button type="button" id="copyDesign" hidden>Copiar imagen</button>
+      <a id="saveDesign" hidden>Descargar PNG</a>
+    </div>
+    <div id="quoteOptions">
+      <label id="shareRoster" hidden><input type="checkbox" id="includeRoster"> Incluir nombres y apodos de la lista del curso</label>
+      <details>
+        <summary>Revisar mensaje de cotización</summary>
+        <p id="quotePreview"></p>
+      </details>
+      <a id="openChat" target="_blank" rel="noopener noreferrer"><img class="wa-icon" src="assets/images/whatsapp.svg" width="21" height="21" alt=""> Abrir chat de Serendipia</a>
+    </div>
+  </dialog>
+
   <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
     <span>✨</span>
     <span id="toastMessage">Acción completada</span>

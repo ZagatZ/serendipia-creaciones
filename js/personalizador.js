@@ -1749,23 +1749,25 @@
       canvas.height = 700;
       const ctx = canvas.getContext('2d');
 
-      // Fondo oscuro premium
-      ctx.fillStyle = '#090d16';
+      // Fondo claro para distinguir las telas oscuras también en el PNG.
+      ctx.fillStyle = '#f3f2ee';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Decoración de cabecera en la imagen
+      ctx.fillStyle = '#17181b';
+      ctx.fillRect(0, 0, canvas.width, 108);
+      ['#00b0d0', '#e33391', '#ffdc14', '#17181b'].forEach((color, index) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(300 * index, 108, 300, 7);
+      });
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('SERENDIPIA CREACIONES', 60, 60);
-
-      ctx.fillStyle = '#e33391';
-      ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('CONFECCIÓN & BORDADOS CHILLÁN • WHATSAPP: +56 9 4299 2424', 60, 90);
-
+      ctx.font = '800 30px Manrope, sans-serif';
+      ctx.fillText('Serendipia Creaciones', 48, 49);
+      ctx.font = '600 19px Manrope, sans-serif';
+      ctx.fillText('Chillán  ·  WhatsApp +56 9 4299 2424', 48, 82);
       const sub = CATALOG[state.categoryKey].submodels.find(s => s.id === state.submodelId);
-      ctx.fillStyle = '#00b0d0';
-      ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`Diseño: ${sub.name}`, 60, 130);
+      ctx.textAlign = 'right';
+      ctx.font = '700 27px Manrope, sans-serif';
+      ctx.fillText(sub.name, 1152, 65, 630);
+      ctx.textAlign = 'center';
 
       // Clonar SVGs para limpiar elementos de interacción (como cajas de arrastre)
       const frontClone = frontSvg.cloneNode(true);
@@ -1784,16 +1786,16 @@
 
       imgFront.onload = () => {
         // Dibujar vista frontal a la izquierda
-        ctx.drawImage(imgFront, 60, 160, 500, 460);
+        ctx.drawImage(imgFront, 60, 120, 500, 500);
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('VISTA FRENTE', 250, 650);
+        ctx.fillStyle = '#17181b';
+        ctx.font = '800 21px Manrope, sans-serif';
+        ctx.fillText('FRENTE', 310, 646);
 
         imgBack.onload = () => {
           // Dibujar vista trasera a la derecha
-          ctx.drawImage(imgBack, 640, 160, 500, 460);
-          ctx.fillText('VISTA ESPALDA', 830, 650);
+          ctx.drawImage(imgBack, 640, 120, 500, 500);
+          ctx.fillText('ESPALDA', 890, 646);
           resolve(canvas);
         };
         imgBack.onerror = reject;
@@ -1807,7 +1809,7 @@
   // -------------------------------------------------------------------------
   // 15. EXPORTAR A WHATSAPP CON DETALLES TÉCNICOS + IMAGEN DEL DISEÑO
   // -------------------------------------------------------------------------
-  function sendToWhatsApp() {
+  function quoteMessage(includeNames) {
     const cat = CATALOG[state.categoryKey];
     const sub = cat.submodels.find(s => s.id === state.submodelId);
 
@@ -1850,82 +1852,173 @@
       const sizesSummary = Object.keys(countsBySize).map(sz => `${sz}: ${countsBySize[sz]}`).join(' | ');
       rosterDetails += `\n📋 *Lista de Alumnos (${state.students.length} polerones):*\n`;
       rosterDetails += `• *Desglose de tallas:* ${sizesSummary}\n`;
-      state.students.forEach((s, idx) => {
+      if (includeNames) state.students.forEach((s, idx) => {
         const nickPart = s.nick ? ` (Apodo: *${s.nick}*)` : '';
         rosterDetails += `  ${idx + 1}. ${s.name} - Talla *${s.size}*${nickPart}\n`;
       });
     }
 
-    const message = `¡Hola Serendipia Creaciones! 👋
+    return `¡Hola Serendipia Creaciones! 👋
 Acabo de crear este diseño en su *Personalizador de Polerones* y quisiera cotizarlo para mi curso:
 
 🧥 *Modelo:* ${sub.name}
 
 🎨 *Combinación de Colores:*
 ${colorsList}${extraDetails}${rosterDetails}
-📎 *(Te adjunto aquí mismo la imagen del diseño recién generada)*
 
 ¿Podrían indicarme los valores por cantidad, tallas disponibles y tiempos de confección? ¡Muchas gracias!`;
 
-    const encoded = encodeURIComponent(message);
-    const waUrl = `https://wa.me/56942992424?text=${encoded}`;
+  }
 
-    showToast('📸 Preparando imagen y abriendo WhatsApp...');
+  // Un único PNG para compartir, copiar y descargar. No contiene la lista del curso.
+  async function designFile() {
+    const filename = 'mockup-' + state.submodelId + '-serendipia.png';
+    const canvas = await generateMockupCanvas();
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG vacío')), 'image/png');
+    });
+    return new File([blob], filename, { type: 'image/png' });
+  }
 
-    const canvasPromise = generateMockupCanvas();
+  const shareDialog = document.getElementById('designShare');
+  const shareStatus = document.getElementById('shareStatus');
+  const sharePreview = document.getElementById('sharePreview');
+  const saveDesign = document.getElementById('saveDesign');
+  const copyDesign = document.getElementById('copyDesign');
+  const nativeShare = document.getElementById('nativeShare');
+  const includeRoster = document.getElementById('includeRoster');
+  const openChat = document.getElementById('openChat');
+  let currentFile;
+  let previewUrl;
+  let shareSession = 0;
 
-    // Intentar copiar la imagen al portapapeles dentro del gesto del usuario
-    let clipboardPromise = Promise.resolve(false);
-    if (navigator.clipboard && window.ClipboardItem) {
-      try {
-        const blobPromise = canvasPromise.then(canvas => new Promise(res => canvas.toBlob(res, 'image/png')));
-        clipboardPromise = navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })])
-          .then(() => true)
-          .catch(() => false);
-      } catch (_) {
-        clipboardPromise = Promise.resolve(false);
-      }
+  function refreshQuote() {
+    const message = quoteMessage(includeRoster.checked);
+    document.getElementById('quotePreview').textContent = message;
+    openChat.href = 'https://wa.me/56942992424?text=' + encodeURIComponent(message);
+  }
+
+  function supportsSharing(file) {
+    return Boolean(navigator.share && navigator.canShare?.({ files: [file] }));
+  }
+
+  // Invocar write durante el clic: algunos navegadores exigen activación del usuario.
+  async function copyImage(filePromise) {
+    try {
+      if (!navigator.clipboard?.write || !window.ClipboardItem) return false;
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': filePromise })]);
+      return true;
+    } catch {
+      return false;
     }
+  }
 
-    canvasPromise.then(async (canvas) => {
-      // Descargar automáticamente el PNG para que lo tenga a mano en PC o celular
-      const link = document.createElement('a');
-      link.download = `mockup-${state.submodelId}-serendipia.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+  function copyInstructions(copied, quote) {
+    if (copied) return quote
+      ? 'Imagen copiada. Envía el mensaje y luego pega la imagen en el chat.'
+      : 'Imagen copiada. Pégala en la conversación que prefieras.';
+    return quote
+      ? 'El chat se abrirá con el mensaje. Para incluir la imagen, descarga el PNG y adjúntalo en WhatsApp.'
+      : 'Descarga el PNG o copia la imagen para compartirla en tu aplicación de mensajería.';
+  }
 
-      const copied = await clipboardPromise;
-      if (copied) {
-        showToast('📋 ¡Imagen copiada y descargada! En WhatsApp solo presiona Pegar (Ctrl+V)');
-      } else {
-        showToast('📥 ¡Imagen descargada! Adjúntala en el chat de WhatsApp que se abrirá');
+  async function openShareDialog(quote, preparedFile = null) {
+    const session = ++shareSession;
+    document.getElementById('shareHeading').textContent = quote ? 'Cotizar por WhatsApp' : 'Compartir diseño';
+    document.getElementById('quoteOptions').hidden = !quote;
+    document.getElementById('shareRoster').hidden = !state.students.length;
+    shareDialog.querySelector('details').open = false;
+    includeRoster.checked = false;
+    if (quote) refreshQuote();
+    shareStatus.textContent = 'Preparando la imagen del diseño…';
+    sharePreview.hidden = saveDesign.hidden = copyDesign.hidden = nativeShare.hidden = true;
+    shareDialog.showModal();
+    const ready = preparedFile ? Promise.resolve(preparedFile) : designFile();
+    const copying = quote ? copyImage(ready) : Promise.resolve(false);
+    try {
+      const file = await ready;
+      if (session !== shareSession || !shareDialog.open) return;
+      currentFile = file;
+      previewUrl = URL.createObjectURL(file);
+      sharePreview.src = saveDesign.href = previewUrl;
+      saveDesign.download = file.name;
+      sharePreview.hidden = saveDesign.hidden = false;
+      nativeShare.hidden = !supportsSharing(file);
+      copyDesign.hidden = !navigator.clipboard?.write || !window.ClipboardItem;
+      shareStatus.textContent = quote ? 'Imagen lista. Intentando copiarla al portapapeles…' : copyInstructions(false, false);
+      const copied = await copying;
+      if (session === shareSession) {
+        shareStatus.textContent = copyInstructions(copied, quote);
+        if (quote && !nativeShare.hidden) {
+          shareStatus.textContent += ' Para enviarla sin pegar, pulsa «Compartir imagen» y elige el contacto en WhatsApp.';
+        }
       }
-
-      setTimeout(() => {
-        window.open(waUrl, '_blank');
-      }, 450);
-    }).catch(() => {
-      window.open(waUrl, '_blank');
-    });
+    } catch {
+      if (session === shareSession) shareStatus.textContent = quote
+        ? 'No se pudo crear el PNG. Aún puedes enviar la cotización por texto.'
+        : 'No se pudo crear el PNG. Cierra esta ventana y vuelve a intentarlo.';
+    }
   }
 
-  // -------------------------------------------------------------------------
-  // 16. DESCARGAR MOCKUP COMO IMAGEN PNG DE ALTA CALIDAD
-  // -------------------------------------------------------------------------
-  function downloadMockupPng() {
-    showToast('Generando imagen de tu diseño...');
-    generateMockupCanvas().then((canvas) => {
+  async function shareDesign() {
+    const button = document.getElementById('btnShareDesign');
+    button.disabled = true;
+    try {
+      const file = await designFile();
+      if (supportsSharing(file)) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          // Si caducó la activación durante el render, permitir compartir en otro clic.
+        }
+      }
+      openShareDialog(false, file);
+    } catch {
+      showToast('No se pudo preparar la imagen. Inténtalo de nuevo.');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  nativeShare.addEventListener('click', async () => {
+    try {
+      await navigator.share({ files: [currentFile] });
+    } catch (error) {
+      if (error.name !== 'AbortError') shareStatus.textContent = 'No se pudo abrir el menú. Puedes descargar el PNG.';
+    }
+  });
+  copyDesign.addEventListener('click', async () => {
+    const session = shareSession;
+    const copied = await copyImage(Promise.resolve(currentFile));
+    if (session === shareSession) shareStatus.textContent = copyInstructions(copied, !document.getElementById('quoteOptions').hidden);
+  });
+  includeRoster.addEventListener('change', refreshQuote);
+  shareDialog.addEventListener('close', () => {
+    shareSession++;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = currentFile = null;
+    sharePreview.removeAttribute('src');
+    saveDesign.removeAttribute('href');
+    openChat.removeAttribute('href');
+    document.getElementById('quotePreview').textContent = '';
+  });
+
+  async function downloadMockupPng() {
+    try {
+      const file = await designFile();
       const link = document.createElement('a');
-      link.download = `mockup-${state.submodelId}-serendipia.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = file.name;
+      link.href = URL.createObjectURL(file);
       link.click();
-      showToast('¡Imagen descargada con éxito!');
-    }).catch(() => {
-      alert('No se pudieron obtener las vistas del polerón');
-    });
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+      showToast('No se pudo descargar el diseño. Inténtalo de nuevo.');
+    }
   }
 
-  // -------------------------------------------------------------------------
+
   // 16. EVENT LISTENERS GENERALES
   // -------------------------------------------------------------------------
   
@@ -2744,7 +2837,8 @@ ${colorsList}${extraDetails}${rosterDetails}
     });
 
     // Botones de acción principales
-    elements.btnWhatsAppQuote.addEventListener('click', sendToWhatsApp);
+    elements.btnWhatsAppQuote.addEventListener('click', () => openShareDialog(true));
+    document.getElementById('btnShareDesign').addEventListener('click', shareDesign);
     elements.btnDownloadPng.addEventListener('click', downloadMockupPng);
 
     elements.btnResetAll.addEventListener('click', () => {
