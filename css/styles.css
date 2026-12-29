@@ -510,18 +510,23 @@ footer {
   grid-auto-rows: 1fr;
   align-items: stretch;
 }
-#posts .grid .ig-card {
-  display: flex;
-  flex-direction: column;
-}
-/* Completar la altura con el fondo de Instagram sin deformar el contenido. */
-#posts .grid .ig-card iframe:not([tabindex="-1"]) {
-  flex-grow: 1;
+/* Vista previa cuadrada bajo la cabecera de Instagram. */
+.ig-preview {
+  position: relative;
+  aspect-ratio: 1;
+  padding-top: 54px;
+  box-sizing: content-box;
+  overflow: hidden;
   background: white;
 }
-#posts .grid .ig-card a {
-  margin-top: auto;
+.ig-preview iframe {
+  position: absolute;
+  inset: 0;
 }
+.ig-preview .ig-status {
+  color: #17181b;
+}
+
 .ig-card {
   width: 100%;
   max-width: 540px;
