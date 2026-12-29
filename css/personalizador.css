@@ -1092,8 +1092,8 @@ body {
 }
 
 .btn-whatsapp-quote {
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  color: var(--ink);
+  background: #25d366;
+  color: #082615;
   box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
 }
 
@@ -2212,7 +2212,6 @@ body:has(.model-picker-modal.active, .roster-modal.active) {
 .btn-add-layer,
 .btn-add-student,
 .btn-roster-done,
-.btn-whatsapp-quote,
 .view-pill-btn.active {
   background: var(--pink);
   color: white;
@@ -2230,7 +2229,6 @@ body:has(.model-picker-modal.active, .roster-modal.active) {
   border-radius: 30px;
   padding: 12px 17px;
 }
-.btn-whatsapp-quote:hover,
 .btn-add-layer:hover,
 .btn-roster-done:hover,
 .btn-add-student:hover {
@@ -2725,24 +2723,24 @@ body:has(.model-picker-modal.active, .roster-modal.active) {
   @keyframes editor-enter {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(46px) scale(0.91);
     }
   }
   .submodels-grid > button,
   .tab-pane.active,
   .view-card:not(.view-hidden) {
-    animation: editor-enter 0.36s cubic-bezier(0.2, 0.75, 0.22, 1) backwards;
+    animation: editor-enter 0.65s cubic-bezier(0.2, 0.75, 0.22, 1) backwards;
   }
   .submodels-grid > button:nth-child(2) {
-    animation-delay: 45ms;
+    animation-delay: 75ms;
   }
   .submodels-grid > button:nth-child(3) {
-    animation-delay: 90ms;
+    animation-delay: 150ms;
   }
   .submodels-grid > button:nth-child(4) {
-    animation-delay: 135ms;
+    animation-delay: 225ms;
   }
   .submodels-grid > button:nth-child(n + 5) {
-    animation-delay: 180ms;
+    animation-delay: 300ms;
   }
 }

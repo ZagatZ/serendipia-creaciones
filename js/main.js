@@ -28,6 +28,7 @@ function animateIn(element, from, duration = 440, delay = 0) {
 // Mantener la foto anterior hasta que el navegador decodifique la siguiente.
 function replacePhoto(image, url, alt, step) {
   const stage = image.parentElement;
+  image.classList.add("changed");
   stage.querySelector(".outgoing")?.remove();
   const transition =
     step && !reducedMotion.matches && image.naturalWidth && image.animate;
@@ -46,17 +47,27 @@ function replacePhoto(image, url, alt, step) {
   const reveal = () => {
     if (!outgoing.isConnected) return;
     if (reducedMotion.matches) return outgoing.remove();
-    animateIn(
-      image,
-      { opacity: 0, transform: "translateX(" + step * 9 + "%) scale(1.05)" },
-      520,
+    // Las dos imágenes viajan juntas, sin dejar el lienzo en blanco.
+    const timing = {
+      duration: stage.matches("figure") ? 840 : 560,
+      easing: "cubic-bezier(.68,0,.18,1)",
+    };
+    image.animate(
+      [
+        { transform: "translateX(" + step * 100 + "%) scale(.86)" },
+        { transform: "none" },
+      ],
+      timing,
     );
     const fade = outgoing.animate(
       [
-        { opacity: 1, transform: "none" },
-        { opacity: 0, transform: "translateX(" + -step * 12 + "%) scale(.96)" },
+        { transform: "none", opacity: 1 },
+        {
+          transform: "translateX(" + -step * 100 + "%) scale(.86)",
+          opacity: 0.35,
+        },
       ],
-      { duration: 390, easing: easeOut },
+      timing,
     );
     fade.onfinish = fade.oncancel = () => outgoing.remove();
   };
@@ -93,7 +104,7 @@ function moveSlide(step) {
     }),
     name,
   );
-  animateIn(caption, { opacity: 0, transform: "translateY(10px)" });
+  animateIn(caption, { opacity: 0, transform: "translateY(32px)" }, 600, 180);
 }
 document.querySelectorAll("figcaption button").forEach((button, index) => {
   button.addEventListener("click", () => moveSlide(index ? 1 : -1));
@@ -111,9 +122,9 @@ for (const button of filters) {
       if (!card.hidden)
         animateIn(
           card,
-          { opacity: 0, transform: "translateY(16px) scale(.98)" },
-          400,
-          order++ * 45,
+          { opacity: 0, transform: "translateY(70px) scale(.88)" },
+          680,
+          order++ * 95,
         );
     }
   });
@@ -431,14 +442,36 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         revealSections.unobserve(target);
-        animateIn(target, { opacity: 0, transform: "translateY(20px)" }, 580);
+        if (reducedMotion.matches || !target.animate) continue;
+        if (target.matches("article")) {
+          const visual = target.querySelector(".gallery-open,.reference");
+          visual.animate(
+            [
+              {
+                clipPath: "inset(0 0 100% 0 round 18px)",
+                transform: "scale(.91)",
+              },
+              { clipPath: "inset(0 0 0 0 round 18px)", transform: "scale(1)" },
+            ],
+            {
+              duration: 850,
+              easing: "cubic-bezier(.5,0,.18,1)",
+              delay:
+                (Array.from(target.parentNode.children).indexOf(target) % 3) *
+                80,
+              fill: "backwards",
+            },
+          );
+        } else {
+          animateIn(target, { opacity: 0, transform: "translateY(58px)" }, 800);
+        }
       }
     },
     { rootMargin: "0px 0px -5% 0px" },
   );
   document
     .querySelectorAll(
-      "#portafolio,.ig-intro,#proceso li,#faq h2,#contacto .wrap",
+      "#portafolio,article[data-category],.ig-intro,#proceso li,#faq h2,#contacto .wrap",
     )
     .forEach((el) => revealSections.observe(el));
 }
