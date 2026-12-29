@@ -13,6 +13,56 @@ document.addEventListener("keydown", (event) => {
     toggle.focus();
   }
 });
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const easeOut = "cubic-bezier(.2,.75,.22,1)";
+function animateIn(element, from, duration = 440, delay = 0) {
+  if (reducedMotion.matches || !element.animate) return;
+  element.animate([from, { opacity: 1, transform: "none" }], {
+    duration,
+    delay,
+    easing: easeOut,
+    fill: "backwards",
+  });
+}
+
+// Mantener la foto anterior hasta que el navegador decodifique la siguiente.
+function replacePhoto(image, url, alt, step) {
+  const stage = image.parentElement;
+  stage.querySelector(".outgoing")?.remove();
+  const transition =
+    step && !reducedMotion.matches && image.naturalWidth && image.animate;
+  let outgoing;
+  if (transition) {
+    outgoing = image.cloneNode();
+    outgoing.className = "outgoing";
+    outgoing.setAttribute("aria-hidden", "true");
+    outgoing.alt = "";
+    image.after(outgoing);
+  }
+  image.getAnimations?.().forEach((animation) => animation.cancel());
+  image.src = url;
+  image.alt = alt;
+  if (!outgoing) return;
+  const reveal = () => {
+    if (!outgoing.isConnected) return;
+    if (reducedMotion.matches) return outgoing.remove();
+    animateIn(
+      image,
+      { opacity: 0, transform: "translateX(" + step * 9 + "%) scale(1.05)" },
+      520,
+    );
+    const fade = outgoing.animate(
+      [
+        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: "translateX(" + -step * 12 + "%) scale(.96)" },
+      ],
+      { duration: 390, easing: easeOut },
+    );
+    fade.onfinish = fade.oncancel = () => outgoing.remove();
+  };
+  image.decode().then(reveal, reveal);
+}
+
 const slides = [
   [
     "americano-azul",
@@ -33,28 +83,38 @@ const slides = [
 let current = 0;
 const photo = document.querySelector("figure img");
 const caption = document.querySelector("figcaption span");
+function moveSlide(step) {
+  current = (current + step + slides.length) % slides.length;
+  const [src, name, alt] = slides[current];
+  replacePhoto(photo, "assets/images/" + src + ".webp", alt, step);
+  caption.replaceChildren(
+    Object.assign(document.createElement("small"), {
+      textContent: "0" + (current + 1) + " / 0" + slides.length,
+    }),
+    name,
+  );
+  animateIn(caption, { opacity: 0, transform: "translateY(10px)" });
+}
 document.querySelectorAll("figcaption button").forEach((button, index) => {
-  button.addEventListener("click", () => {
-    current = (current + (index ? 1 : -1) + slides.length) % slides.length;
-    const [src, name, alt] = slides[current];
-    photo.src = "assets/images/" + src + ".webp";
-    photo.alt = alt;
-    caption.replaceChildren(
-      Object.assign(document.createElement("small"), {
-        textContent: "0" + (current + 1) + " / 03",
-      }),
-      name,
-    );
-  });
+  button.addEventListener("click", () => moveSlide(index ? 1 : -1));
 });
 const filters = document.querySelectorAll(".filters button");
 for (const button of filters) {
   button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    let order = 0;
     const category = button.dataset.filter;
     for (const filter of filters)
       filter.setAttribute("aria-pressed", String(filter === button));
     for (const card of document.querySelectorAll("[data-category]")) {
       card.hidden = Boolean(category && card.dataset.category !== category);
+      if (!card.hidden)
+        animateIn(
+          card,
+          { opacity: 0, transform: "translateY(16px) scale(.98)" },
+          400,
+          order++ * 45,
+        );
     }
   });
 }
@@ -161,14 +221,22 @@ const productPhotos = {
 const viewer = document.querySelector("#product-viewer");
 const viewerImage = viewer.querySelector("img");
 const [closeViewer, previousPhoto, nextPhoto] =
-  viewer.querySelectorAll("button");
+  viewer.querySelectorAll(".viewer-bar button");
 let gallery = [];
 let photoIndex = 0;
 function changePhoto(step) {
   photoIndex = (photoIndex + step + gallery.length) % gallery.length;
   const [url, description] = gallery[photoIndex];
-  viewerImage.src = url;
-  viewerImage.alt = description;
+  resetZoom();
+  replacePhoto(viewerImage, url, description, step);
+  const steps = viewer.querySelector(".photo-steps");
+  steps.replaceChildren(
+    ...gallery.map((_, index) => {
+      const dot = document.createElement("span");
+      dot.classList.toggle("current", index === photoIndex);
+      return dot;
+    }),
+  );
   viewer.querySelector("p").textContent =
     photoIndex + 1 + " / " + gallery.length + " · " + description;
 }
@@ -200,3 +268,177 @@ viewer.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") changePhoto(-1);
   if (event.key === "ArrowRight") changePhoto(1);
 });
+
+// El zoom se aplica solo a la foto. Fuera del visor se conserva el gesto del navegador.
+const stage = viewer.querySelector(".viewer-stage");
+const zoomControl = viewer.querySelector(".zoom-control");
+const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+let scale = 1,
+  offsetX = 0,
+  offsetY = 0;
+function transformPhoto(zoom, x, y, smooth = false) {
+  if (zoom > 1) {
+    stage.querySelector(".outgoing")?.remove();
+    viewerImage.getAnimations?.().forEach((animation) => animation.cancel());
+  }
+  scale = Math.max(1, Math.min(4, zoom));
+  const ratio = Math.min(
+    stage.clientWidth / (viewerImage.naturalWidth || 1),
+    stage.clientHeight / (viewerImage.naturalHeight || 1),
+  );
+  const limitX = Math.max(
+    0,
+    (viewerImage.naturalWidth * ratio * scale - stage.clientWidth) / 2,
+  );
+  const limitY = Math.max(
+    0,
+    (viewerImage.naturalHeight * ratio * scale - stage.clientHeight) / 2,
+  );
+  offsetX = clamp(x, limitX);
+  offsetY = clamp(y, limitY);
+  viewerImage.style.transition =
+    smooth && !reducedMotion.matches ? "transform 240ms " + easeOut : "none";
+  viewerImage.style.transform =
+    scale === 1
+      ? "none"
+      : "translate(" + offsetX + "px," + offsetY + "px) scale(" + scale + ")";
+  stage.classList.toggle("zoomed", scale > 1);
+  zoomControl.setAttribute("aria-pressed", String(scale > 1));
+  zoomControl.setAttribute(
+    "aria-label",
+    scale > 1 ? "Restablecer tamaño" : "Ampliar foto",
+  );
+}
+function resetZoom() {
+  transformPhoto(1, 0, 0);
+}
+function toggleZoom(x = 0, y = 0) {
+  transformPhoto(scale > 1 ? 1 : 2.5, -x * 1.5, -y * 1.5, true);
+}
+zoomControl.addEventListener("click", () => toggleZoom());
+viewer.addEventListener("close", resetZoom);
+window.addEventListener("resize", () => {
+  if (viewer.open) resetZoom();
+});
+
+function enableGestures(surface, move, canZoom = false) {
+  const points = new Map();
+  let start, pinch, lastTap;
+  function position(event) {
+    const rect = surface.getBoundingClientRect();
+    return {
+      x: event.clientX - rect.left - rect.width / 2,
+      y: event.clientY - rect.top - rect.height / 2,
+    };
+  }
+  function pair() {
+    const [a, b] = points.values();
+    return {
+      x: (a.x + b.x) / 2,
+      y: (a.y + b.y) / 2,
+      distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+    };
+  }
+  surface.addEventListener("pointerdown", (event) => {
+    if (
+      event.button !== 0 ||
+      event.target.closest("button") ||
+      points.size >= (canZoom ? 2 : 1)
+    )
+      return;
+    surface.setPointerCapture(event.pointerId);
+    const point = position(event);
+    points.set(event.pointerId, point);
+    if (points.size === 1) {
+      start = { ...point, x0: offsetX, y0: offsetY, time: event.timeStamp };
+    } else {
+      pinch = { ...pair(), scale, x0: offsetX, y0: offsetY };
+      lastTap = null;
+    }
+  });
+  surface.addEventListener("pointermove", (event) => {
+    if (!points.has(event.pointerId)) return;
+    const point = position(event);
+    points.set(event.pointerId, point);
+    if (!canZoom) return;
+    if (points.size === 2) {
+      const center = pair();
+      const zoom = Math.min(
+        4,
+        Math.max(1, (pinch.scale * center.distance) / pinch.distance),
+      );
+      // Mantener bajo los dedos la zona que se está ampliando.
+      transformPhoto(
+        zoom,
+        center.x - ((pinch.x - pinch.x0) * zoom) / pinch.scale,
+        center.y - ((pinch.y - pinch.y0) * zoom) / pinch.scale,
+      );
+    } else if (scale > 1) {
+      transformPhoto(
+        scale,
+        start.x0 + point.x - start.x,
+        start.y0 + point.y - start.y,
+      );
+    }
+  });
+  function release(event) {
+    if (!points.delete(event.pointerId)) return;
+    if (points.size) {
+      start = { ...points.values().next().value, x0: offsetX, y0: offsetY };
+      return;
+    }
+    if (pinch || event.type !== "pointerup") {
+      pinch = null;
+      lastTap = null;
+      if (canZoom && scale < 1.08) resetZoom();
+      return;
+    }
+    const point = position(event);
+    const dx = point.x - start.x,
+      dy = point.y - start.y;
+    if (
+      (!canZoom || scale === 1) &&
+      Math.abs(dx) > Math.max(36, Math.min(surface.clientWidth * 0.13, 78)) &&
+      Math.abs(dx) > Math.abs(dy) * 1.35
+    ) {
+      lastTap = null;
+      move(dx < 0 ? 1 : -1);
+    } else if (
+      canZoom &&
+      Math.hypot(dx, dy) < 9 &&
+      event.timeStamp - start.time < 320
+    ) {
+      if (
+        event.pointerType === "mouse" ||
+        (lastTap &&
+          event.timeStamp - lastTap.time < 320 &&
+          Math.hypot(point.x - lastTap.x, point.y - lastTap.y) < 35)
+      ) {
+        toggleZoom(point.x, point.y);
+        lastTap = null;
+      } else lastTap = { ...point, time: event.timeStamp };
+    }
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+    surface.addEventListener(name, release);
+}
+enableGestures(photo.parentElement, moveSlide);
+enableGestures(stage, changePhoto, true);
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const revealSections = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        revealSections.unobserve(target);
+        animateIn(target, { opacity: 0, transform: "translateY(20px)" }, 580);
+      }
+    },
+    { rootMargin: "0px 0px -5% 0px" },
+  );
+  document
+    .querySelectorAll(
+      "#portafolio,.ig-intro,#proceso li,#faq h2,#contacto .wrap",
+    )
+    .forEach((el) => revealSections.observe(el));
+}

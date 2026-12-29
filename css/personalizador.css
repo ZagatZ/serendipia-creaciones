@@ -2720,3 +2720,29 @@ body:has(.model-picker-modal.active, .roster-modal.active) {
     font-size: 16px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes editor-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .submodels-grid > button,
+  .tab-pane.active,
+  .view-card:not(.view-hidden) {
+    animation: editor-enter 0.36s cubic-bezier(0.2, 0.75, 0.22, 1) backwards;
+  }
+  .submodels-grid > button:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .submodels-grid > button:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .submodels-grid > button:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .submodels-grid > button:nth-child(n + 5) {
+    animation-delay: 180ms;
+  }
+}

@@ -456,8 +456,9 @@
             ></a>
           </div>
         </div>
-        <figure aria-label="Prendas del taller">
+        <figure aria-label="Prendas del taller" aria-roledescription="carrusel">
           <img
+            draggable="false"
             src="assets/images/americano-azul.webp"
             alt="Polerón americano azul con mangas blancas y bordado CM"
             fetchpriority="high"
@@ -965,7 +966,31 @@ Hola Serendipia, quisiera cotizar </textarea
         <h3 id="viewer-title"></h3>
         <button type="button" aria-label="Cerrar galería" autofocus>×</button>
       </div>
-      <img alt="" />
+      <div class="viewer-stage">
+        <img alt="" draggable="false" />
+        <button
+          type="button"
+          class="zoom-control"
+          aria-label="Ampliar foto"
+          aria-pressed="false"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6" />
+            <path class="plus" d="M10 7v6" />
+          </svg>
+        </button>
+      </div>
+      <div class="photo-steps" aria-hidden="true"></div>
       <div class="viewer-bar">
         <button type="button" aria-label="Foto anterior">←</button>
         <p aria-live="polite"></p>
