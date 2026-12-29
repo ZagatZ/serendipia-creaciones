@@ -1,18 +1,3 @@
-const toggle = document.querySelector("#toggle");
-const menu = document.querySelector("#menu");
-function showMenu(open) {
-  menu.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-}
-document.addEventListener("click", (event) =>
-  showMenu(toggle.contains(event.target) && !menu.classList.contains("open")),
-);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.classList.contains("open")) {
-    showMenu(false);
-    toggle.focus();
-  }
-});
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const easeOut = "cubic-bezier(.2,.75,.22,1)";
 function animateIn(element, from, duration = 440, delay = 0) {

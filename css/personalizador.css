@@ -2946,3 +2946,7 @@ body:has(#designShare[open]) {
 #designShare {
   background: linear-gradient(120deg, #fff2fa, #effcff);
 }
+.designer-guide{max-width:78ch;margin:24px auto 40px;line-height:1.65;color:white}
+.designer-guide h2{font-size:clamp(24px,3vw,38px);line-height:1.15}
+.designer-guide p{margin:16px 0}
+.customizer-seo-footer .designer-guide a{color:#56d9ef;text-decoration:underline}

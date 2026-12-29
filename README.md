@@ -48,3 +48,9 @@ Sitio web oficial y catálogo interactivo de **Serendipia Creaciones**, taller t
 - **WhatsApp**: [+56 9 4299 2424](https://wa.me/56942992424)
 - **Instagram**: [@serendipiacreaciones.cl](https://www.instagram.com/serendipiacreaciones.cl/?hl=es-la)
 - **Ubicación**: Chillán, Región de Ñuble, Chile (Envíos a todo el país).
+
+## Páginas del taller y SEO
+
+El alojamiento sirve directamente los HTML de la raíz. Para actualizar los contenidos, edita los archivos de texto UTF-8 en tools. Cada línea contiene identificador, título, imagen WebP sin extensión, texto alternativo, introducción, dos pares de subtítulo y texto, y enlaces relacionados separados por comas. Usa | entre campos. En guías y proyectos el primer enlace indica el servicio de cotización.
+
+Ejecuta `node tools/generar.mjs` y luego `node tools/verificar.mjs` desde la raíz con Node.js. Incluye los HTML y el sitemap regenerados en el commit. La cabecera y el pie compartidos se leen desde index.html. El generador actualiza los metadatos y el directorio de inicio. Conserva los comentarios que delimitan estas secciones y revisa cualquier etiqueta de verificación que añadas al head.

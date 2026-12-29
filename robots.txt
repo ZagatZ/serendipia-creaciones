@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap oficial Serendipia Creaciones
-Sitemap: https://serendipiacreaciones.cl/sitemap.xml
+Sitemap: https://www.serendipiacreaciones.cl/sitemap.xml
