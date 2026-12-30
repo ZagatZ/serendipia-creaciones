@@ -160,10 +160,17 @@ ${common}
 ${header}
 <main class="wrap taller">${content}</main>
 ${footer}
-<script src="js/menu.js"></script></body></html>`,
+<script src="js/menu.js"></script>${content.includes("data-back=") ? '<script src="js/prendas.js"></script>' : ""}</body></html>`,
   );
 }
+const backs = {
+  "poleron-celeste": "espalda-celeste",
+  "americano-azul": "espalda-americano-azul",
+  "americano-negro": "espalda-americano-negro",
+  deportivo: "espalda-deportiva",
+};
 for (const p of pages) {
+  const back = backs[p.pic];
   const service = p.group === "servicios";
   const target = service ? p : find(p.links[0]);
   const wa =
@@ -177,7 +184,7 @@ for (const p of pages) {
     p.file,
     p.name + " | Serendipia",
     p.desc,
-    [p.pic],
+    back ? [p.pic, back] : [p.pic],
     service ? "Service" : "Article",
     service
       ? { serviceType: p.name }
@@ -191,7 +198,7 @@ for (const p of pages) {
  <h1>${p.name}</h1><p>${p.desc}</p>
  <div class="options">${target.id === "polerones-generacionales" ? '<a class="btn" href="personalizador.html">Diseña tu polerón</a>' : ""}
  <a class="btn dark" href="${wa}"><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar por WhatsApp</a></div></div>
- <div class="sample"><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high">${p.pic === "item4" ? "<small>Referencia IA</small>" : ""}</div></div>
+ <div class="sample"${back ? ' data-back="' + back + '"' : ""}><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high">${p.pic === "item4" ? "<small>Referencia IA</small>" : ""}</div></div>
  <div class="notes"><section><h2>${p.q1}</h2><p>${p.a1}</p></section><section><h2>${p.q2}</h2><p>${p.a2}</p></section></div>
  <section class="related"><h2>También te puede <em>interesar</em></h2><div class="paths">${p.links.map((id) => link(find(id))).join("")}<a href="${service ? "proyectos" : "guias"}.html">${service ? "Proyectos realizados" : "Más guías"} ↗</a></div></section>`,
   );
@@ -221,7 +228,12 @@ const intro = meta(
   "Confeccionamos polerones generacionales, buzos y uniformes en Chillán. Bordados y estampados DTF en tus prendas o las nuestras. Envíos a todo Chile.",
   [...home.matchAll(/src="assets\/images\/([\w-]+)\.webp"/g)]
     .map((m) => m[1])
-    .concat(["portada-deportivo", "bordadora-marley"]),
+    .concat([
+      "portada-deportivo",
+      "portada-celeste",
+      "bordadora-marley",
+      ...Object.values(backs),
+    ]),
   "WebSite",
   { name: brand, publisher: { "@id": org["@id"] } },
 );

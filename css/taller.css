@@ -176,3 +176,28 @@ article h3 .service-link {
 [data-theme="dark"] .taller p {
   color: var(--text-secondary);
 }
+
+.two-sides {
+  position: relative;
+  line-height: 0;
+}
+.side-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 10px 15px;
+  border-radius: 24px;
+  background: #17181bea;
+  color: white;
+  font: 750 14px/1.5 Manrope, sans-serif;
+}
+.side-toggle:is(:hover, :focus-visible) {
+  background: var(--cyan);
+  color: #17181b;
+}
+.two-sides .gallery-open span {
+  line-height: 1.5;
+}
+.sample[data-back] img {
+  aspect-ratio: 1.17;
+}

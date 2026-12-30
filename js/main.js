@@ -72,6 +72,7 @@ const slides = [
     "portada-deportivo",
     "Polerón deportivo negro y amarillo del club Barrio Norte",
   ],
+  ["portada-celeste", "Polerón celeste con cierre y mangas crema"],
   [
     "bordadora-marley",
     "Retrato de Bob Marley bordado en hilo negro sobre tela blanca en el taller",
@@ -231,18 +232,21 @@ if ("IntersectionObserver" in window) {
 // Cada galería parte de la foto de portada de la tarjeta.
 const productPhotos = {
   generacionales: [
+    ["espalda-celeste", "Espalda del polerón celeste con mangas crema"],
     [
       "modelo-celeste",
       "Modelo generado con IA · Polerón celeste con mangas crema",
     ],
     ["americano-azul", "Americano azul con mangas blancas"],
+    ["espalda-americano-azul", "Espalda del americano azul · Club Misterio"],
     ["modelo-americano", "Modelo generado con IA · Americano azul y blanco"],
     ["americano-negro", "Americano negro con botones a presión"],
+    ["espalda-americano-negro", "Espalda del americano negro · Club Misterio"],
     ["poleron-americano", "Detalle del bordado Class of 2025"],
   ],
   deportes: [
-    ["escudo-deportivo", "Detalle del escudo de Barrio Norte"],
     ["espalda-deportiva", "Espalda del polerón deportivo"],
+    ["escudo-deportivo", "Detalle del escudo de Barrio Norte"],
   ],
   trabajo: [
     ["bomberos-chillan", "Bordado en la espalda para Bomberos de Chillán"],
@@ -280,10 +284,11 @@ function changePhoto(step) {
     photoIndex + 1 + " / " + gallery.length + " · " + description;
 }
 for (const button of document.querySelectorAll(".gallery-open")) {
+  const cover = button.querySelector("img");
+  const front = [cover.src, cover.alt];
   button.addEventListener("click", () => {
-    const cover = button.querySelector("img");
     gallery = [
-      [cover.src, cover.alt],
+      front,
       ...productPhotos[button.dataset.gallery].map(([file, alt]) => [
         "assets/images/" + file + ".webp",
         alt,
@@ -292,7 +297,7 @@ for (const button of document.querySelectorAll(".gallery-open")) {
     viewer.querySelector("h3").textContent = button
       .closest("article")
       .querySelector("h3").textContent;
-    photoIndex = 0;
+    photoIndex = cover.src === front[0] ? 0 : 1;
     changePhoto(0);
     viewer.showModal();
   });
