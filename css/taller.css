@@ -65,15 +65,6 @@
   border-radius: 22px;
   background: #f5f1ee;
 }
-.sample small {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  color: white;
-  background: #17181bd9;
-  border-radius: 20px;
-  padding: 4px 12px;
-}
 .notes,
 .related,
 .library,
