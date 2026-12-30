@@ -164,10 +164,11 @@ ${footer}
   );
 }
 const backs = {
-  "poleron-celeste": "espalda-celeste",
-  "americano-azul": "espalda-americano-azul",
+  "poleron-cafe": "espalda-cafe",
+  "portada-celeste": "espalda-celeste",
+  "portada-americano-azul": "espalda-americano-azul",
   "americano-negro": "espalda-americano-negro",
-  deportivo: "espalda-deportiva",
+  "portada-deportivo": "espalda-deportiva",
 };
 for (const p of pages) {
   const back = backs[p.pic];
@@ -198,7 +199,7 @@ for (const p of pages) {
  <h1>${p.name}</h1><p>${p.desc}</p>
  <div class="options">${target.id === "polerones-generacionales" ? '<a class="btn" href="personalizador.html">Diseña tu polerón</a>' : ""}
  <a class="btn dark" href="${wa}"><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar por WhatsApp</a></div></div>
- <div class="sample"${back ? ' data-back="' + back + '"' : ""}><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high">${p.pic === "item4" ? "<small>Referencia IA</small>" : ""}</div></div>
+ <div class="sample"${back ? ' data-back="' + back + '"' : ""}><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high"></div></div>
  <div class="notes"><section><h2>${p.q1}</h2><p>${p.a1}</p></section><section><h2>${p.q2}</h2><p>${p.a2}</p></section></div>
  <section class="related"><h2>También te puede <em>interesar</em></h2><div class="paths">${p.links.map((id) => link(find(id))).join("")}<a href="${service ? "proyectos" : "guias"}.html">${service ? "Proyectos realizados" : "Más guías"} ↗</a></div></section>`,
   );
@@ -232,6 +233,8 @@ const intro = meta(
       "portada-deportivo",
       "portada-americano-azul",
       "bordadora-marley",
+      "poleron-cafe",
+      "espalda-cafe-lete",
       ...Object.values(backs),
     ]),
   "WebSite",

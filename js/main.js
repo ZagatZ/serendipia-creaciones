@@ -233,13 +233,13 @@ if ("IntersectionObserver" in window) {
 const productPhotos = {
   generacionales: [
     ["espalda-celeste", "Espalda del polerón celeste con mangas crema"],
-    [
-      "modelo-celeste",
-      "Modelo generado con IA · Polerón celeste con mangas crema",
-    ],
-    ["americano-azul", "Americano azul con mangas blancas"],
+    ["poleron-cafe", "Polerón generacional negro con mangas y capucha café"],
+    ["espalda-cafe", "Espalda del polerón café y negro · Santy"],
+    ["espalda-cafe-lete", "Espalda del polerón café y negro · Lete"],
+    ["modelo-celeste", "Polerón celeste con mangas crema"],
+    ["portada-americano-azul", "Americano azul con mangas blancas"],
     ["espalda-americano-azul", "Espalda del americano azul · Club Misterio"],
-    ["modelo-americano", "Modelo generado con IA · Americano azul y blanco"],
+    ["modelo-americano", "Americano azul y blanco"],
     ["americano-negro", "Americano negro con botones a presión"],
     ["espalda-americano-negro", "Espalda del americano negro · Club Misterio"],
     ["poleron-americano", "Detalle del bordado Class of 2025"],
@@ -249,11 +249,20 @@ const productPhotos = {
     ["escudo-deportivo", "Detalle del escudo de Barrio Norte"],
   ],
   trabajo: [
+    ["chaqueta-reflectante", "Chaqueta de trabajo con bandas reflectantes"],
+    ["camisa-trabajo", "Camisa de trabajo con bolsillos delanteros"],
+  ],
+  estandartes: [],
+  bordados: [
+    [
+      "chaqueta-seguridad",
+      "Insignia de seguridad bordada en chaqueta acolchada",
+    ],
     ["bomberos-chillan", "Bordado en la espalda para Bomberos de Chillán"],
   ],
-  bordados: [
-    ["parche-bordado", "Parche bordado sobre tela oscura"],
-    ["parches", "Parches e insignias textiles"],
+  parches: [
+    ["parches", "Parches de Ingeniería Industrial y bandera de Canadá"],
+    ["parches-personalizados", "Serie de parches bordados para El PanZón"],
   ],
   jockeys: [
     ["jockeys-grises", "Jockeys grises con visera plana"],
@@ -268,6 +277,7 @@ const [closeViewer, previousPhoto, nextPhoto] =
 let gallery = [];
 let photoIndex = 0;
 function changePhoto(step) {
+  if (step && gallery.length === 1) return;
   photoIndex = (photoIndex + step + gallery.length) % gallery.length;
   const [url, description] = gallery[photoIndex];
   resetZoom();
@@ -296,7 +306,10 @@ for (const button of document.querySelectorAll(".gallery-open")) {
     ];
     viewer.querySelector("h3").textContent = button
       .closest("article")
-      .querySelector("h3").textContent;
+      .querySelector("h3")
+      .textContent.replace("↗", "")
+      .trim();
+    previousPhoto.hidden = nextPhoto.hidden = gallery.length === 1;
     photoIndex = cover.src === front[0] ? 0 : 1;
     changePhoto(0);
     viewer.showModal();

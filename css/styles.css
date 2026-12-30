@@ -467,17 +467,6 @@ footer {
 .reference {
   position: relative;
 }
-.reference small {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 5px 10px;
-  background: #17181bd9;
-  color: white;
-  border-radius: 30px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
 #instagram {
   margin-top: 40px;
   border-top: 1px solid var(--line);
@@ -718,6 +707,9 @@ nav a:hover {
 .gallery-open:is(
   [data-gallery="generacionales"],
   [data-gallery="deportes"],
+  [data-gallery="trabajo"],
+  [data-gallery="parches"],
+  [data-gallery="estandartes"],
   [data-gallery="jockeys"]
 ) {
   background: var(--studio);
@@ -725,6 +717,9 @@ nav a:hover {
 .gallery-open:is(
     [data-gallery="generacionales"],
     [data-gallery="deportes"],
+    [data-gallery="trabajo"],
+    [data-gallery="parches"],
+    [data-gallery="estandartes"],
     [data-gallery="jockeys"]
   )
   img {
@@ -1099,4 +1094,17 @@ details[open] > summary {
   .carousel-toggle:hover::after {
     opacity: 1;
   }
+}
+.gallery-open[data-gallery="trabajo"] {
+  --studio: radial-gradient(ellipse at 50% 40%, #fff, #c9e7f8);
+}
+.viewer-bar p:only-of-type {
+  flex: 1;
+}
+
+.gallery-open[data-gallery="parches"] {
+  --studio: radial-gradient(ellipse at 50% 40%, #fff, #fff0bd);
+}
+.gallery-open[data-gallery="estandartes"] {
+  --studio: radial-gradient(ellipse at 50% 40%, #fff, #c9e7f8);
 }
