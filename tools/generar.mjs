@@ -230,7 +230,7 @@ const intro = meta(
     .map((m) => m[1])
     .concat([
       "portada-deportivo",
-      "portada-celeste",
+      "portada-americano-azul",
       "bordadora-marley",
       ...Object.values(backs),
     ]),

@@ -64,6 +64,7 @@ function replacePhoto(image, url, alt, step) {
 }
 
 const slides = [
+  ["portada-celeste", "Polerón celeste con cierre y mangas crema"],
   [
     "portada-americano-azul",
     "Polerón americano azul con mangas blancas y bordado CM",
@@ -72,7 +73,6 @@ const slides = [
     "portada-deportivo",
     "Polerón deportivo negro y amarillo del club Barrio Norte",
   ],
-  ["portada-celeste", "Polerón celeste con cierre y mangas crema"],
   [
     "bordadora-marley",
     "Retrato de Bob Marley bordado en hilo negro sobre tela blanca en el taller",
