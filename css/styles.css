@@ -707,7 +707,6 @@ nav a:hover {
 .gallery-open:is(
   [data-gallery="generacionales"],
   [data-gallery="deportes"],
-  [data-gallery="cafe"],
   [data-gallery="trabajo"],
   [data-gallery="estandartes"],
   [data-gallery="jockeys"]
@@ -717,7 +716,6 @@ nav a:hover {
 .gallery-open:is(
     [data-gallery="generacionales"],
     [data-gallery="deportes"],
-    [data-gallery="cafe"],
     [data-gallery="trabajo"],
     [data-gallery="estandartes"],
     [data-gallery="jockeys"]
@@ -1095,9 +1093,6 @@ details[open] > summary {
     opacity: 1;
   }
 }
-.gallery-open[data-gallery="cafe"] {
-  --studio: radial-gradient(ellipse at 50% 40%, #fff, #fae4be);
-}
 .gallery-open[data-gallery="trabajo"] {
   --studio: radial-gradient(ellipse at 50% 40%, #fff, #c9e7f8);
 }
@@ -1105,12 +1100,6 @@ details[open] > summary {
   flex: 1;
 }
 
-.gallery-open[data-gallery="parches"] {
-  background: #ece9e4;
-}
-.gallery-open[data-gallery="parches"] img {
-  object-fit: contain;
-}
 .gallery-open[data-gallery="estandartes"] {
   aspect-ratio: 1.24;
 }

@@ -233,6 +233,8 @@ const intro = meta(
       "portada-deportivo",
       "portada-americano-azul",
       "bordadora-marley",
+      "poleron-cafe",
+      "espalda-cafe-lete",
       ...Object.values(backs),
     ]),
   "WebSite",

@@ -233,6 +233,9 @@ if ("IntersectionObserver" in window) {
 const productPhotos = {
   generacionales: [
     ["espalda-celeste", "Espalda del polerón celeste con mangas crema"],
+    ["poleron-cafe", "Polerón generacional negro con mangas y capucha café"],
+    ["espalda-cafe", "Espalda del polerón café y negro · Santy"],
+    ["espalda-cafe-lete", "Espalda del polerón café y negro · Lete"],
     ["modelo-celeste", "Polerón celeste con mangas crema"],
     ["portada-americano-azul", "Americano azul con mangas blancas"],
     ["espalda-americano-azul", "Espalda del americano azul · Club Misterio"],
@@ -240,10 +243,6 @@ const productPhotos = {
     ["americano-negro", "Americano negro con botones a presión"],
     ["espalda-americano-negro", "Espalda del americano negro · Club Misterio"],
     ["poleron-americano", "Detalle del bordado Class of 2025"],
-  ],
-  cafe: [
-    ["espalda-cafe", "Espalda personalizada · Santy"],
-    ["espalda-cafe-lete", "Espalda personalizada · Lete"],
   ],
   deportes: [
     ["espalda-deportiva", "Espalda del polerón deportivo"],
@@ -262,7 +261,7 @@ const productPhotos = {
     ["bomberos-chillan", "Bordado en la espalda para Bomberos de Chillán"],
   ],
   parches: [
-    ["parche-bordado", "Parche bordado sobre tela oscura"],
+    ["parches", "Parches de Ingeniería Industrial y bandera de Canadá"],
     ["parches-personalizados", "Serie de parches bordados para El PanZón"],
   ],
   jockeys: [
