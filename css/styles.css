@@ -708,6 +708,7 @@ nav a:hover {
   [data-gallery="generacionales"],
   [data-gallery="deportes"],
   [data-gallery="trabajo"],
+  [data-gallery="parches"],
   [data-gallery="estandartes"],
   [data-gallery="jockeys"]
 ) {
@@ -717,6 +718,7 @@ nav a:hover {
     [data-gallery="generacionales"],
     [data-gallery="deportes"],
     [data-gallery="trabajo"],
+    [data-gallery="parches"],
     [data-gallery="estandartes"],
     [data-gallery="jockeys"]
   )
@@ -1100,13 +1102,9 @@ details[open] > summary {
   flex: 1;
 }
 
-.gallery-open[data-gallery="estandartes"] {
-  aspect-ratio: 1.24;
+.gallery-open[data-gallery="parches"] {
+  --studio: radial-gradient(ellipse at 50% 40%, #fff, #fff0bd);
 }
-.gallery-open[data-gallery="estandartes"] img {
-  position: absolute;
-  top: -27%;
-  left: 0;
-  height: 158%;
-  padding: 0;
+.gallery-open[data-gallery="estandartes"] {
+  --studio: radial-gradient(ellipse at 50% 40%, #fff, #c9e7f8);
 }
