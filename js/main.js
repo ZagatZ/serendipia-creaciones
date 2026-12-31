@@ -249,6 +249,7 @@ const productPhotos = {
     ["escudo-deportivo", "Detalle del escudo de Barrio Norte"],
   ],
   trabajo: [
+    ["polera-pique", "Polera piqué azul marino con el logo de Serendipia bordado en el pecho"],
     ["pantalon-cargo", "Pantalón de trabajo tipo cargo con bolsillos laterales y bandas reflectantes"],
     ["chaqueta-reflectante", "Chaqueta de trabajo con bandas reflectantes"],
     ["camisa-trabajo", "Camisa de trabajo con bolsillos delanteros"],
