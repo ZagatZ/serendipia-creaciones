@@ -186,7 +186,7 @@ for (const p of pages) {
     p.file,
     p.name + " | Serendipia",
     p.desc,
-    workwear ? [p.pic, "pantalon-cargo"] : back ? [p.pic, back] : [p.pic],
+    workwear ? [p.pic, "polera-pique", "pantalon-cargo"] : back ? [p.pic, back] : [p.pic],
     service ? "Service" : "Article",
     service
       ? { serviceType: p.name }
@@ -202,6 +202,11 @@ for (const p of pages) {
  <a class="btn dark" href="${wa}"><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar por WhatsApp</a></div></div>
  <div class="sample"${back ? ' data-back="' + back + '"' : ""}><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high"></div></div>
 ${workwear ? ` <section class="feature notes">
+ <div class="sample"><img src="assets/images/polera-pique.webp" alt="Polera piqué azul marino con el logo de Serendipia bordado en el pecho" loading="lazy"></div>
+ <div><h2>Poleras piqué con logo bordado</h2>
+ <p>Personalizamos poleras piqué de manga corta con el logo de tu empresa bordado en el pecho. Para cotizar, envíanos el logo, el color de la polera y la cantidad por talla.</p>
+ <a class="btn dark" href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20poleras%20piqu%C3%A9%20con%20logo%20bordado%20en%20el%20pecho."><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar poleras piqué</a></div></section>
+ <section class="feature notes">
  <div class="sample"><img src="assets/images/pantalon-cargo.webp" alt="Pantalón cargo azul marino con bolsillos laterales, rodillas reforzadas y bandas reflectantes" loading="lazy"></div>
  <div><h2>Pantalones de trabajo tipo cargo</h2>
  <p>Para cotizar pantalones para tu equipo, indica cuántos necesitas por talla y si prefieres bolsillos laterales, refuerzos en las rodillas o bandas reflectantes.</p>
