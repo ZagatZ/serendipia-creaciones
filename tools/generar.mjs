@@ -172,6 +172,7 @@ const backs = {
 };
 for (const p of pages) {
   const back = backs[p.pic];
+  const workwear = p.id === "ropa-de-trabajo";
   const service = p.group === "servicios";
   const target = service ? p : find(p.links[0]);
   const wa =
@@ -185,7 +186,7 @@ for (const p of pages) {
     p.file,
     p.name + " | Serendipia",
     p.desc,
-    back ? [p.pic, back] : [p.pic],
+    workwear ? [p.pic, "pantalon-cargo"] : back ? [p.pic, back] : [p.pic],
     service ? "Service" : "Article",
     service
       ? { serviceType: p.name }
@@ -200,7 +201,12 @@ for (const p of pages) {
  <div class="options">${target.id === "polerones-generacionales" ? '<a class="btn" href="personalizador.html">Diseña tu polerón</a>' : ""}
  <a class="btn dark" href="${wa}"><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar por WhatsApp</a></div></div>
  <div class="sample"${back ? ' data-back="' + back + '"' : ""}><img src="${path(p.pic)}" alt="${p.alt}" fetchpriority="high"></div></div>
- <div class="notes"><section><h2>${p.q1}</h2><p>${p.a1}</p></section><section><h2>${p.q2}</h2><p>${p.a2}</p></section></div>
+${workwear ? ` <section class="feature notes">
+ <div class="sample"><img src="assets/images/pantalon-cargo.webp" alt="Pantalón cargo azul marino con bolsillos laterales, rodillas reforzadas y bandas reflectantes" loading="lazy"></div>
+ <div><h2>Pantalones de trabajo tipo cargo</h2>
+ <p>Para cotizar pantalones para tu equipo, indica cuántos necesitas por talla y si prefieres bolsillos laterales, refuerzos en las rodillas o bandas reflectantes.</p>
+ <a class="btn dark" href="https://wa.me/56942992424?text=Hola%20Serendipia%2C%20quisiera%20cotizar%20pantalones%20de%20trabajo%20tipo%20cargo."><img class="wa-icon" src="assets/images/whatsapp.svg" alt="">Cotizar pantalones</a></div></section>
+` : ""} <div class="notes"><section><h2>${p.q1}</h2><p>${p.a1}</p></section><section><h2>${p.q2}</h2><p>${p.a2}</p></section></div>
  <section class="related"><h2>También te puede <em>interesar</em></h2><div class="paths">${p.links.map((id) => link(find(id))).join("")}<a href="${service ? "proyectos" : "guias"}.html">${service ? "Proyectos realizados" : "Más guías"} ↗</a></div></section>`,
   );
 }
